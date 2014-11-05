@@ -1,1 +1,1 @@
-Welcome to the common wiki!
+Home
