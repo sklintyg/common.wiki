@@ -1,4 +1,3 @@
-# Utvecklingsmiljö
 Denna sida innehåller grundläggande instruktioner för hur man konfigurerar sin utvecklingsmiljö för att arbeta med alla projekt. Utöver detta finns det specifika instruktioner för att konfigurera [IntelliJ IDEA](IntelliJ+IDEA) och [Eclipse](Eclipse).
 
 ## Verktyg
