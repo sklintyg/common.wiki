@@ -1,1 +1,73 @@
-Utvecklingsmiljö
+# Utvecklingsmiljö
+Detta dokument innehåller grundläggande instruktioner för hur man konfigurerar sin utvecklingsmiljö för att arbeta med alla projekt. Utöver detta finns det specifika instruktioner för att konfigurera [IntelliJ IDEA](IntelliJ+IDEA) och [Eclipse](Eclipse).
+
+## Verktyg
+Utöver lämplig IDE (utvecklarna har hittills främst valt IntelliJ IDEA eller Eclipse) krävs att följande verkyg är installerade för att kunna arbeta med projekten.
+
+* Git – <http://www.git-scm.com/downloads>
+* Java SE 7 – <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
+* Apache Maven 3.2.2 – <http://maven.apache.org/download.cgi>
+
+### Git
+Projekten använder [Gitflow](http://nvie.com/posts/a-successful-git-branching-model) som sin versionshanteringsstrategi. Mer information om hur Gitflow används i projektet för att skapa releaser hittar du [här](Bygga-release). För att underlätta arbetet bör man installera en extension till Git kallad [Gitflow](https://github.com/nvie/gitflow). I dokumentationen för att skapa releaser används den.
+
+För att undvika "merge bubbles" och för att få en linjär git history används med fördel `git pull --rebase`. Detta kan självklart konfigureras så man slipper skriva `--rebase` hela tiden. Kör `git config --global branch.autosetuprebase always`. Man kan även hoppa över `--global` och lägga konfigurationen per Git repository om det passar bättre. Om du redan har ett eller flera repositories utcheckade måste alla branches (och master) i dessa manuellt sättas att använda `--rebase`. Kör `git config branch.<branch-name>.rebase true` för varje master och branch.
+
+Se även <http://stevenharman.net/git-pull-with-automatic-rebase> för mer info.
+
+### Java
+Alla textfiler ska sparas som UTF-8 och miljöer skall köra med UTF-8 vilket inte är Windows standard för teckenkodning. Man kan instruera Java att använda UTF-8 genom att sätta följande miljövariabel:
+```
+JAVA_TOOL_OPTIONS=-Dfile.encoding="UTF-8"
+```
+
+### Maven
+Maven behöver mer minne än vad som är konfigurerat som default. Detta gör man genom att sätta följande miljövariabel:
+```
+MAVEN_OPTS=-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
+```
+
+## Kvalitetsverktyg
+
+### Checkstyle
+Det finns en Checkstyle-konfiguration incheckad i projektet `common-build-tools`. Checkstyle körs som en del av det nattliga byggena. I stora drag använder vi default-konfigurationen men vi har gjort följande ändringar:
+
+| Regel | Åtgärd |
+| :--- | :----- |
+| AvoidInlineConditionals | Borttagen |
+| Translation | Borttagen |
+| RedundantThrows	| allowUnchecked=true |
+
+### JSHint
+I de flesta av webb-projekten kan man använda JSHint för att verifera JavaScript-kod. Konfiguration för JSHint finns incheckad under `src/main/resources` i respektive parent-projekt. JSHint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. JSHint körs enklast genom Grunt som laddas ner när man kör Maven bygget.
+
+T.ex. i `webcert/web`
+```
+$ node_modules/grunt-cli/bin/grunt jshint
+```
+
+### CSSLint
+I de flesta av webb-projekten kan man använda CSSLint för att verifera CSS-kod. Konfiguration för CSSLint finns incheckad under `src/main/resources` i respektive parent-projekt. CSSLint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. CSSLint körs enklast genom Grunt som laddas ner när man kör Maven bygget.
+
+T.ex. i `common/web`
+```
+$ node_modules/grunt-cli/bin/grunt csslint
+```
+
+## Kodformatering
+För Java och JavaScript gäller i stora drag samma som Suns.
+
+* `{` på samma rad.
+* Inga `if` eller `else` utan `{ }`
+* Whitespace efter `if` / `for` etc.
+* Avsluta filen med en nyrad.
+* Inga trailing whitespaces.
+* Nyrad är LF (`\n`).
+* Indentering med spaces (4 st).
+
+För HTML, JSP och XML gäller:
+
+* Avsluta filen med en nyrad.
+* Inga trailing whitespaces.
+* Nyrad är LF (`\n`).
+* Indentering med spaces (2 st).
