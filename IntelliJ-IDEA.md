@@ -16,16 +16,7 @@ När Webcert är på plats så lägger man till övriga projekt genom att välja
 
 Man kan låta IntelliJ söka rekursivt men eftersom den hittar fler pom:ar än den borde så är det oftast enklare att importera projekten ett och ett.
 
-När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför alla projekt nedan, högerklicka och välj **Maven** ▸ **Generate Source and Update Folders**
-
-* intygstyper/fk7263
-* intygstyper/ts-bas
-* intygstyper/ts-diabetes
-* schemas/*/core-components
-* schemas/*/interactions
-* webcert/integration/eid-integration
-* webcert/integration/hsa-integration
-* webcert/integration/pu-integration
+När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför verktygsfönstret **Maven Projects** och klicka på **Generate Sources and Update Folders For All Projects**
 
 ## Konfigurera Jetty
 För att enkelt kunna köra, debugga och deploya om applikationerna är det bästa att starta dem direkt på Jetty-servrar direkt från IntelliJ. IntelliJ har inget bra sätt att ställa om vilken port Jetty kör på utan förlitar sig på Jettys inbyggda mekanism. Det betyder att för att kunna köra Intygstjänsten, Mina intyg och Webcert samtidigt på olika portar behöver man ladda ner Jetty 9.1.x och packa upp den i tre olika kataloger, t.ex:
@@ -159,7 +150,7 @@ För att slippa hålla två separata konfigurationer för kodformatering använd
 	* Kryssa i **Use the Eclipse code formatter**
 	* Kryssa i Enable `*.java`
 	* Kryssa **ur** Enlable `*.js`
-	* Ange `<tools-path>/build/dev-environment/formatters/eclipseFormatterJava.xml` som sökväg till Eclipse Java Formatter config file där `<tools-path>` är din lokala sökväg till tools-projektet).
+	* Ange `<tools-path>/build/dev-environment/formatters/eclipseFormatterJava.xml` som sökväg till Eclipse Java Formatter config file (där `<tools-path>` är din lokala sökväg till tools-projektet).
 
 För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
 

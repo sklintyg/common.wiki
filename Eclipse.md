@@ -1,1 +1,80 @@
-Eclipse
+Denna sida beskriver hur man konfigurerar [Eclipse Luna for Java EE Developers](https://eclipse.org) för att arbeta med alla projekt. Innan man försöker konfigurera Eclipse bör man ha gått igenom de allmäna instruktionerna kring att sätta upp [utvecklingsmijön](Utvecklingsmiljö).
+
+## Nödvändiga plugins
+
+### CXF
+För att kunna generera Java-klasser från XSD-filer mha Maven behöver en m2e connector installeras.
+
+* Gå till **Help** ▸ **Install New Software…**
+	* Klistra in `http://cxf-xjc-maven-connector.googlecode.com/svn/trunk/cxf-xjc-connector-update-site` i **Work with** fältet och tryck Enter
+	* Välj **m2e connector for cxf-xjc** och klicka dig igenom installationen.
+
+### Groovy
+För att kunna jobba effektivt med Groovy-kod behöver Groovy-Eclipse pluginer installeras.
+
+* Gå till **Help** ▸ **Install New Software…**
+	* Klistra in `http://dist.springsource.org/release/GRECLIPSE/e4.4` i **Work with** fältet och tryck Enter
+	* Välj **Extra Groovy Compilers** ▸  **Groovy Compiler 2.3 Feature** samt **m2e Configurator for Groovy-Eclipse** och klicka dig igenom installationen.
+
+## Importera alla projekt
+Importera alla projekt enligt följande:
+
+* Gå till **File** ▸  **Import…**
+* Välj **Maven** ▸  **Existing Maven Projects**
+* Ange din lokala sökväg till projekten som **Root Directory** som Eclipse ska börja leta i.
+* Se till att alla projekt är ikryssade och välj **Finish**.
+
+## Konfigurera Jetty
+Todo…
+
+
+## Konfigurera kvalitetsverktyg
+För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfigureras i Eclipse.
+
+### Checkstyle
+
+* Gå till **Help** ▸ **Install New Software…**
+	* Klistra in `http://eclipse-cs.sf.net/update` i **Work with** fältet och tryck Enter
+	* Välj **Checkstyle** och klicka dig igenom installationen.
+* Gå till **Eclipse** ▸ **Preferences** ▸ **Checkstyle**
+	* Klicka på **New…**
+	* Välj **Type** = `External Configuration`
+	* Ange **Name** = `Inera`
+	* Välj `common/build/tools/src/main/resources/checkstyle/checkstyle.xml` som **Location**
+	* Avsluta med **OK**
+	* Välj den nya konfigurationen och klicka på **Set as Default**
+* För alla projekt
+	* Gå till **Project** ▸ **Properties**
+	* Kryssa i **Checkstyle active for this project**
+
+### JSHint
+
+* Under **Help** ▸ **Eclipse Marketplace…**
+	* Sök på **JSHint**
+	* Välj **Install** av **JSHint Eclipse**
+* Gå till **Eclipse** ▸ **Preferences** ▸ **JSHint**
+	* Klicka i **Enable JSHint errors**
+* Gå till **Eclipse** ▸ **Preferences** ▸ **JSHint** ▸ **Configuration**
+	* Klicka på **Import** och välj `common/build/tools/src/main/resources/jshint/.jshintrc`
+* För alla projekt med JavaScript
+	* Gå till **Project** ▸ **Properties** ▸ **JSHint**
+	* Under **Enable JSHint for these files and folders** klicka på **Add** och lägg till att matcha `*.js` i alla mappar.
+
+### CSSLint
+Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
+
+## Kodformatering
+
+* Under **Eclipse** ▸ **Preferences**
+	* Gå in under **Java** ▸ **Code Style** ▸ **Formatter**
+		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseFormatterJava.xml` (där `<tools-path>` är din lokala sökväg till tools-projektet).
+	* Gå in under **Java** ▸ **Code Style** ▸ **Clean Up**
+		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseCleanUpJava` (där `<tools-path>` är din lokala sökväg till tools-projektet).
+	* Gå in under **JavaScript** ▸ **Code Style** ▸ **Formatter**
+		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseFormatterJavaScript.xml` (där `<tools-path>` är din lokala sökväg till tools-projektet).
+
+		Formatteraren för JavaScript är inte så bra som man skulle kunna önska. Bland annat respekterar den inte radbrytningar på samma sätt som formatteraren för Java gör så använd den med försiktighet.
+		
+	* Gå in under **XML** ▸  **XML Files** ▸ **Editor**, sätt **Line witdh** till 150, klicka för **Indent using spaces** samt sätt **Indentation size** till `2`.
+	*  Gå in under **Web** ▸ **HTML Files** ▸ **Editor**, sätt **Line witdh** till 150, klicka för **Indent using spaces** samt sätt **Indentation size** till `2`.
+	* Gå in under **Web** ▸ **JSP Files** ▸ **Editor**, sätt **Line witdh** till 150, klicka för **Indent using spaces** samt sätt **Indentation size** till `2`.
