@@ -25,8 +25,26 @@ Importera alla projekt enligt följande:
 * Se till att alla projekt är ikryssade och välj **Finish**.
 
 ## Konfigurera Jetty
-Todo…
 
+**TODO**: Ersätt denna gamla information med en som fungerar idag.
+
+> Lägg till Run Configuration(s)
+> 
+> 1. Under **Help** ▸ **Install new software…** klicka **Add…** och lägg till **Run Jetty Run**, `http://run-jetty-run.googlecode.com/svn/trunk/updatesite`. Installera **Run Jetty Run Feature** och **RunJettyRun Jetty8 Support**.
+> 2. Under **Run** ▸ **Run configurations…** skapa en ny **RunJettyRun**-konfiguration.
+>
+> Mina Intyg
+>
+> Följande är ett exempel för hur man konfigurerar Mina Intyg:
+> 
+> 1. Under fliken **Jetty**
+>     * **Project** = `citizen-web`
+>     * **Port** = `8088`
+>     * **Context** = `/`
+>     * **Additional Jetty.xml** = `your/path/citizen-web/src/main/webapp/WEB-INF/jetty-context.xml`
+> 2. Under fliken **Source Monitor List**, lägg till alla modulers webjars-mappar under **Custom Scan Folder and Files**
+> 3. Under fliken **Environment**, lägg till en variabel `spring.profiles.active=dev`.
+> 4. Under fliken **Environment**, lägg till en variabel `minaintyg.useMinifiedJavaScript=false`.
 
 ## Konfigurera kvalitetsverktyg
 För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfigureras i Eclipse.
