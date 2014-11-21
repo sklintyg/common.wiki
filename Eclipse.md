@@ -21,7 +21,7 @@ Importera alla projekt enligt följande:
 
 * Gå till **File** ▸  **Import…**
 * Välj **Maven** ▸  **Existing Maven Projects**
-* Ange din lokala sökväg till projekten som **Root Directory** som Eclipse ska börja leta i.
+* Ange din lokala sökväg till projekten som **Root Directory** som Eclipse ska leta i.
 * Se till att alla projekt är ikryssade och välj **Finish**.
 
 ## Konfigurera Jetty
