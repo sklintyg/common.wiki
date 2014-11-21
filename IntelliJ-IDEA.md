@@ -1,1 +1,151 @@
-IntelliJ IDEA
+Denna sida beskriver hur man konfigurerar [IntelliJ IDEA v14](https://www.jetbrains.com/idea) för att arbeta med alla projekt. Innan man försöker konfigurera IntelliJ bör man ha gått igenom de allmäna instruktionerna kring att sätta upp [utvecklingsmijön](Utvecklingsmiljö).
+
+## Skapa ett projekt
+För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets parent-pom:ar genom att välja **Open…** och peka ut t.ex. `webcert/pom.xml`. Vilket projekt man väljer spelar inte så stor roll utöver att det är där som IntelliJ:s projektfiler kommer att sparas och det avgör även namnet på projektet.
+
+### Importera alla övriga projekt
+När Webcert är på plats så lägger man till övriga projekt genom att välja **File** ▸ **Import module…** Därefter pekar man ut parent-pom:en för respektive projekt, ett i taget, och trycka sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
+
+* common
+* common-pom 
+* intygstjanst
+* intygstyper
+* minaintyg
+* schemas
+* tools
+
+Man kan låta IntelliJ söka rekursivt men eftersom den hittar fler pom:ar än den borde så är det oftast enklare att importera projekten ett och ett.
+
+När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför alla projekt nedan, högerklicka och välj **Maven** ▸ **Generate Source and Update Folders**
+
+* intygstyper/fk7263
+* intygstyper/ts-bas
+* intygstyper/ts-diabetes
+* schemas/*/core-components
+* schemas/*/interactions
+* webcert/integration/eid-integration
+* webcert/integration/hsa-integration
+* webcert/integration/pu-integration
+
+## Konfigurera Jetty
+För att enkelt kunna köra, debugga och deploya om applikationerna är det bästa att starta dem direkt på Jetty-servrar direkt från IntelliJ. IntelliJ har inget bra sätt att ställa om vilken port Jetty kör på utan förlitar sig på Jettys inbyggda mekanism. Det betyder att för att kunna köra Intygstjänsten, Mina intyg och Webcert samtidigt på olika portar behöver man ladda ner Jetty 9.1.x och packa upp den i tre olika kataloger, t.ex:
+
+* jetty-9.1.1.v20140108-intygstjansten
+* jetty-9.1.1.v20140108-minaintyg
+* jetty-9.1.1.v20140108-webcert
+
+Justera därefter portarna i `$JETTY_HOME/start.d/http.ini` enligt följande:
+
+* Intygstjänsten: `jetty.port=8080`
+* Mina intyg: `jetty.port=8088`
+* Webcert: `jetty.port=9088`
+
+Ladda ner och lägg in följande filer i `$JETTY_HOME/lib/ext` i alla tre Jetty-installationerna:
+
+* <http://repo1.maven.org/maven2/org/apache/activemq/activemq-client/5.8.0/activemq-client-5.8.0.jar>
+* <http://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.6.4/slf4j-api-1.6.4.jar>
+* <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-jms_1.1_spec/1.1.1/geronimo-jms_1.1_spec-1.1.1.jar>
+* <http://repo1.maven.org/maven2/org/fusesource/hawtbuf/hawtbuf/1.9/hawtbuf-1.9.jar>
+* <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.jar>
+* <https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.24/mysql-connector-java-5.1.24.jar>
+* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.8.0/activemq-broker-5.8.0.jar>
+* <https://repo1.maven.org/maven2/com/h2database/h2/1.3.174/h2-1.3.174.jar>
+
+Lägg slutligen till alla dessa installationer till IntelliJ genom att gå till  **Intellij IDEA** ▸ **Preferences** ▸ **Build, Execution, Deployment** ▸ **Application Servers** och lägga till en ny **Jetty Server** för alla tre Jetty-installationerna. Ge dem lämpliga namn.
+
+### Intygstjänsten
+Skapa en konfiguration enligt följande:
+
+* Välj **Run** ▸ **Edit Configurations…**
+* Klicka på **+** och välj **Jetty Server** ▸ **Local**
+* Ge konfigurationen ett lämpligt namn.
+* Välj den instans av Jetty som du skapade för Intygstjänsten ovan.
+* Kryssa ur **Open browser after launch**
+* Sätt JMX port till `1097`.
+* Kryssa i att `modules/jmx.mod` ska vara aktiv.
+* Lägg till följande parametrar under **VM options** (ersätt `<intygstjanst-path>` med din lokala sökväg till intygstjanst-projektet)
+
+	```
+	-Dspring.profiles.active=dev
+	-Dcredentials.file=<intygstjanst-path>/web/credentials.properties
+	-Dcertificate.config.file=<intygstjanst-path>/web/config.properties
+	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
+	```
+* Gå till **Deployment**
+* Klicka på **+**, välj **Artifact…** och välj `intygstjanst-web:war exploded`
+* Kryssa i **Use custom context root** och se till att den pekar på `/inera-certificate`
+*  Gå till **File** ▸ **Project Structure…** ▸ **Project Settings** ▸ **Artifacts** ▸ **intygstjanst-web:war exploded**
+* Kryssa i **Build on make** (det gör att när du kör **Make Project** så kommer Intygstjänsten automatiskt deployas)
+
+### Mina intyg
+Skapa en konfiguration enligt följande:
+
+* Välj **Run** ▸ **Edit Configurations…**
+* Klicka på **+** och välj **Jetty Server** ▸ **Local**
+* Ge konfigurationen ett lämpligt namn.
+* Välj den instans av Jetty som du skapade för Mina intyg ovan.
+* Ändra url:en till `http://localhost:8088/welcome.jsp`
+* Sätt JMX port till `1098`.
+* Kryssa i att `modules/jmx.mod` ska vara aktiv.
+* Lägg till följande parametrar under **VM options**
+	```
+	-Dspring.profiles.active=dev
+	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
+	-Dminaintyg.useMinifiedJavaScript=false
+	```
+* Gå till **Deployment**
+* Klicka på **+**, välj **Artifact…** och välj `minaintyg-web:war exploded`
+* Kryssa i **Use custom context root** och se till att den pekar på `/`
+*  Gå till **File** ▸ **Project Structure…** ▸ **Project Settings** ▸ **Artifacts** ▸ **minaintyg-web:war exploded**
+* Kryssa i **Build on make** (det gör att när du kör **Make Project** så kommer Mina intyg automatiskt deployas)
+
+### Webcert
+Skapa en konfiguration enligt följande:
+
+* Välj **Run** ▸ **Edit Configurations…**
+* Klicka på **+** och välj **Jetty Server** ▸ **Local**
+* Ge konfigurationen ett lämpligt namn.
+* Välj den instans av Jetty som du skapade för Webcert ovan.
+* Ändra url:en till `http://localhost:9088/welcome.jsp`
+* Sätt JMX port till `1099`.
+* Kryssa i att `modules/jmx.mod` ska vara aktiv.
+* Lägg till följande parametrar under **VM options** (ersätt `<webcert-path>` med din lokala sökväg till webcert-projektet)
+	```
+	-Dspring.profiles.active=dev
+	-Dcredentials.file=<webcert-path>/web/credentials.properties
+	-Dwebcert.config.file=<webcert-path>/web/config.properties
+	-Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
+	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
+	-Dwebcert.useMinifiedJavaScript=false
+	```
+* Gå till **Deployment**
+* Klicka på **+**, välj **Artifact…** och välj `webcert-web:war exploded`
+* Kryssa i **Use custom context root** och se till att den pekar på `/`
+*  Gå till **File** ▸ **Project Structure…** ▸ **Project Settings** ▸ **Artifacts** ▸ **webcert-web:war exploded**
+* Kryssa i **Build on make** (det gör att när du kör **Make Project** så kommer Webcert automatiskt deployas)
+
+## Konfigurera kvalitetsverktyg
+För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfigureras i IntelliJ.
+
+### Checkstyle
+
+1. Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
+	* Sök på **Checkstyle-IDEA**
+	* Välj **Install plugin**
+2. Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
+	* Lägg till en ny konfiguration och välj `common/build/tools/src/main/resources/checkstyle/checkstyle.xml`
+	* Kryss i att den ska vara **Active**
+3. Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
+	* Välj **Checkstyle** ▸ **Real-time scan**
+	* Ändra **Severity** till **Error**
+
+### JSHint
+
+1. Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
+2. Kryssa i **Enable**
+3. Kryssa i **Use config files**
+	* Lägg till en custom configuration file och välj `common/build/tools/src/main/resources/jshint/.jshintrc`
+
+### CSSLint
+Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
+
