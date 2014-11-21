@@ -58,7 +58,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 	* Klicka på **Import** och välj `common/build/tools/src/main/resources/jshint/.jshintrc`
 * För alla projekt med JavaScript
 	* Gå till **Project** ▸ **Properties** ▸ **JSHint**
-	* Under **Enable JSHint for these files and folders** klicka på **Add** och lägg till att matcha `*.js` i alla mappar.
+	* Under **Enable JSHint for these files and folders** klicka på **Add** och lägg till att matcha `*.js` i mappen `src` och alla dess undermappar.
 
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
