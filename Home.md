@@ -1,1 +1,1 @@
-Home
+Välkommen till intygsprojektets utvecklingswiki.
