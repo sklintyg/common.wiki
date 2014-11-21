@@ -129,23 +129,41 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 
 ### Checkstyle
 
-1. Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
+* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
 	* Sök på **Checkstyle-IDEA**
 	* Välj **Install plugin**
-2. Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
 	* Lägg till en ny konfiguration och välj `common/build/tools/src/main/resources/checkstyle/checkstyle.xml`
 	* Kryss i att den ska vara **Active**
-3. Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
 	* Välj **Checkstyle** ▸ **Real-time scan**
 	* Ändra **Severity** till **Error**
 
 ### JSHint
 
-1. Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
-2. Kryssa i **Enable**
-3. Kryssa i **Use config files**
+* Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
+* Kryssa i **Enable**
+* Kryssa i **Use config files**
 	* Lägg till en custom configuration file och välj `common/build/tools/src/main/resources/jshint/.jshintrc`
 
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
+
+## Kodformatering
+För att slippa hålla två separata konfigurationer för kodformatering använder vi Eclipse-format för att formattera koden och därför behöver en plug installeras i IntelliJ.
+
+* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
+	* Sök på **Eclipse Code Formatter**
+	* Välj **Install plugin**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **Eclipse Code Formatter**
+	* Kryssa i **Use the Eclipse code formatter**
+	* Kryssa i Enable `*.java`
+	* Kryssa **ur** Enlable `*.js`
+	* Ange `<tools-path>/build/dev-environment/formatters/eclipseFormatterJava.xml` som sökväg till Eclipse Java Formatter config file där `<tools-path>` är din lokala sökväg till tools-projektet).
+
+För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formatterar mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
+
+* Under **File** ▸ **Import settings…** välj `<tools-path>/build/dev-environment/formatters/intellij-formatters.jar`
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
+* Välj **Inera** under **Scheme**
 
