@@ -165,5 +165,4 @@ För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättr
 
 * Under **File** ▸ **Import settings…** välj `<tools-path>/build/dev-environment/formatters/intellij-formatters.jar`
 * Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
-* Välj **Inera** under **Scheme**
-
+	* Välj **Inera** under **Scheme**
