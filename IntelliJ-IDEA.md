@@ -161,7 +161,7 @@ För att slippa hålla två separata konfigurationer för kodformatering använd
 	* Kryssa **ur** Enlable `*.js`
 	* Ange `<tools-path>/build/dev-environment/formatters/eclipseFormatterJava.xml` som sökväg till Eclipse Java Formatter config file där `<tools-path>` är din lokala sökväg till tools-projektet).
 
-För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formatterar mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
+För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
 
 * Under **File** ▸ **Import settings…** välj `<tools-path>/build/dev-environment/formatters/intellij-formatters.jar`
 * Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
