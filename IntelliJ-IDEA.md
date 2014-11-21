@@ -62,6 +62,7 @@ Skapa en konfiguration enligt följande:
 	-Dcertificate.config.file=<intygstjanst-path>/web/config.properties
 	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 	```
+
 * Gå till **Deployment**
 * Klicka på **+**, välj **Artifact…** och välj `intygstjanst-web:war exploded`
 * Kryssa i **Use custom context root** och se till att den pekar på `/inera-certificate`
@@ -79,11 +80,13 @@ Skapa en konfiguration enligt följande:
 * Sätt JMX port till `1098`.
 * Kryssa i att `modules/jmx.mod` ska vara aktiv.
 * Lägg till följande parametrar under **VM options**
+
 	```
 	-Dspring.profiles.active=dev
 	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 	-Dminaintyg.useMinifiedJavaScript=false
 	```
+
 * Gå till **Deployment**
 * Klicka på **+**, välj **Artifact…** och välj `minaintyg-web:war exploded`
 * Kryssa i **Use custom context root** och se till att den pekar på `/`
@@ -101,6 +104,7 @@ Skapa en konfiguration enligt följande:
 * Sätt JMX port till `1099`.
 * Kryssa i att `modules/jmx.mod` ska vara aktiv.
 * Lägg till följande parametrar under **VM options** (ersätt `<webcert-path>` med din lokala sökväg till webcert-projektet)
+
 	```
 	-Dspring.profiles.active=dev
 	-Dcredentials.file=<webcert-path>/web/credentials.properties
@@ -109,6 +113,7 @@ Skapa en konfiguration enligt följande:
 	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 	-Dwebcert.useMinifiedJavaScript=false
 	```
+
 * Gå till **Deployment**
 * Klicka på **+**, välj **Artifact…** och välj `webcert-web:war exploded`
 * Kryssa i **Use custom context root** och se till att den pekar på `/`
