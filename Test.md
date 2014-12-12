@@ -52,7 +52,9 @@ Därefter kommer bygget att köras enligt följande:
 	  <groupId>org.codehaus.mojo</groupId>
 	  <artifactId>versions-maven-plugin</artifactId>
 	  <configuration>
-	    <includeProperties>common.version, intygstjanst.version</includeProperties>
+	    <includeProperties>
+	      common.version, intygstjanst.version
+	    </includeProperties>
 	    <properties>
 	      <property>
 	        <name>common.version</name>
