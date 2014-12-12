@@ -1,0 +1,67 @@
+Nightly-bygget körs varje natt och syftet är att köra FitNesse-tester och analysera kodkvalitet i form av Checkstyle, Findbugs och Sonar. Dessutom används bygget för att verifera att riktiga byggen fungerar. Det nattliga bygget körs på samma sätt som test-bygget med den skillnaden att den publicerar byggena som alpha-releaser och publiceras till snapshot-repositoryt. Dessa releaser publiceras bara om bygget går bra och kan därför hämtas av dem som vill ha tillgång till det senaste som i någon mån kan anses vara "stabilt".
+
+Detta bygge är betydligt mycket mer komplicerat än develop-bygget eftersom man i detta läget vill sätta versionen samt låsa versionen på alla beroenden för att få en stabil release. Bygget fungerar på samma sätt som Test-bygget men eftersom det här bygget går varje natt så anges de parametrar som behöver direkt i konfigurationen.
+
+Bygget körs enligt följande:
+
+1. **Rensa workspacet**
+	
+	Som en del av bygget ändrar vi i pom-filerna. När vi börjar ett nytt bygge så kan därför pom-filerna vara "smutsiga" och därför måste vi alltid börja med ett rent workspace.
+
+2. **Hämta den senaste koden från** `develop`**-branchen**
+
+3. **Uppdatera pom-filerna med den angivna versionen**
+	
+	Alla byggen som skapas av nightly-bygget får den version som anges i konfigurationen men dessutom lägger bygget på `-aNN` där `NN` är det aktuella byggnumret. Det gör att vi hela tiden får unika versioner. Så om man t.ex. anger 2.0.0 som version så kommer den fulla versionen t.ex. vara 2.0.0-a12. Byggnumret är ett löpnummer som **inte** nollställs per version.
+	
+	* Versionsnumret sätts enligt följande:
+		```
+		mvn versions:set -DnewVersion=2.0.0-b$BUILD_NUMBER
+		```
+		
+	* **Observera** att detta måste uppdateras när vi börjar jobba med nästa version.
+	
+	* Om projektet innehåller flera artifakter med olika livscykler, t.ex. schemas, så körs detta kommando för respektive pom-fil.
+
+4. **Lås beroenden**
+
+	När vi gör en release vill vi alltid veta exakt vilken version våra beroenden har och därför låser vi versionerna under bygget. I våra pom-filer är versionen alltid satt till 0-SNAPSHOT för att det ska vara enkelt att utveckla men dessutom finns en motsvarande range som anger vilka versioner som är ok. Så om den senaste versionen av common som är byggd exempelvis har versionen 2.1.0-a9 och man i Webcert har angivit att rangen är `(,2.1.0]` så låser man versionen till 2.1.0-a9. Om man sedan bygger 2.1.0-a10 av common och bygger om Webcert så uppdateras versionen till den versionen. I nightly-bygget används bara -aXX versioner.
+	
+	* Låsningen görs enligt följande:
+		```
+		mvn versions:update-properties -Pnightly
+		```
+		
+	* **Observera** att vi använder properties för att definiera versionerna och att de properties som vi vill uppdatera i bygget måste anges i pom-filen under build:
+	``` xml
+	<plugin>
+	  <groupId>org.codehaus.mojo</groupId>
+	  <artifactId>versions-maven-plugin</artifactId>
+	  <configuration>
+	    <includeProperties>
+	      common.version, intygstjanst.version
+	    </includeProperties>
+	    <properties>
+	      <property>
+	        <name>common.version</name>
+	        <version>${common.version.range}</version>
+	      </property>
+	      <property>
+	        <name>intygstjanst.version</name>
+	        <version>${intygstjanst.version.range}</version>
+	      </property>
+	      ...
+	```
+
+5. **Bygg koden enligt följande**
+	
+	```
+	mvn install -U
+	```
+
+6. **Om bygget lyckades**
+	* Publicera de byggda artifakterna till [SNAPSHOT-repot](http://repository-callistasoftware.forge.cloudbees.com/snapshot/)
+	* Bygg om andra projekt som är beroende av det aktuella projektet
+
+7. **Om bygget misslyckades**
+	* Skicka mail till utvecklarna
