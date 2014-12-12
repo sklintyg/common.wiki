@@ -56,8 +56,12 @@ Bygget körs enligt följande:
 5. **Bygg koden enligt följande**
 	
 	```
-	mvn install -U
+	mvn checkstyle:checkstyle findbugs:findbugs install -U
 	```
+
+6. **Kör FitNesse-testerna**
+
+	TODO: Uppdatera detta när FitNesse-testerna fungerar.
 
 6. **Om bygget lyckades**
 	* Publicera de byggda artifakterna till [SNAPSHOT-repot](http://repository-callistasoftware.forge.cloudbees.com/snapshot/)
