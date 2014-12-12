@@ -1,6 +1,6 @@
 Test-bygget körs manuellt när utvecklarna anser att de har ett stabilt läge som behöver släppas för test. Detta kan vara resultatet av en sprint, en hotfix i produktion eller annat som behöver testas. När man gör dessa byggen måste man ange från vilken branch man ska hämta koden och även vilken version bygget ska få.
 
-Detta bygge är betydligt mycket mer komplicerat än develop-bygget eftersom man i detta läget vill sätta versionen samt låsa versionen på alla beroenden för att få en stabil release
+Detta bygge är betydligt mycket mer komplicerat än develop-bygget eftersom man i detta läget vill sätta versionen samt låsa versionen på alla beroenden för att få en stabil release.
 
 Bygget triggas manuellt från Jenkins och är parametriserat. Det innebär att när man startar bygget behöver man ange ett antal parametrar som används vid bygget. Dessa är normalt sett versionen som ska byggas och vilken branch koden ska hämtas från. Vissa repositoryn har artifakter med olika release-cykler och då behöver man ange versionen för alla artifakter.
 
@@ -79,6 +79,3 @@ Därefter kommer bygget att köras enligt följande:
 
 6. **Om bygget lyckades**
 	* Publicera de byggda artifakterna till [RELEASE-repot](http://repository-callistasoftware.forge.cloudbees.com/release/)
-
-7. **Om bygget misslyckades**
-	* Skicka mail till utvecklarna
