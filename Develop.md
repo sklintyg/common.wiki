@@ -10,7 +10,7 @@ Bygget triggas av en webhook från GitHub som säger att kod har pushats och dä
 	```
 	
 3. **Om bygget lyckades**
-	* Publicera de byggda artifakterna till SNAPSHOT-repot
+	* Publicera de byggda artifakterna till [SNAPSHOT-repot](http://repository-callistasoftware.forge.cloudbees.com/snapshot/)
 	* Bygg om andra projekt som är beroende av det aktuella projektet
 
 4. **Om bygget misslyckades**
