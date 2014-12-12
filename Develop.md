@@ -2,7 +2,7 @@ Develop-bygget används för att bygga koden automatiskt direkt efter att ny kod
 
 Bygget triggas av en webhook från GitHub som säger att kod har pushats och därefter körs bygget enligt följande:
 
-1. **Hämta den senaste koden från **`develop`**-branchen**
+1. **Hämta den senaste koden från** `develop`**-branchen**
 2. **Bygg koden enligt följande**
 
 	```
