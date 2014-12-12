@@ -39,7 +39,7 @@ Därefter kommer bygget att köras enligt följande:
 
 4. **Lås beroenden**
 
-	När vi gör en release vill vi alltid veta exakt vilken version vi går mot och därför låser vi versionerna under bygget. I våra pom-filer är versionen alltid satt till 0-SNAPSHOT för att det ska vara enkelt att utveckla men dessutom finns en motsvarande range som anger vilka versioner som är ok. Så om den senaste versionen av common som är byggd exempelvis har versionen 2.1.0-b9 och man i Webcert har angivit att rangen är `(,2.1.0]` så låser man versionen till 2.1.0-b9. Om man sedan bygger 2.1.0-b10 av common och bygger om Webcert så uppdateras versionen till den versionen. I testbygget används bara -bXX versioner.
+	När vi gör en release vill vi alltid veta exakt vilken version våra beroenden har och därför låser vi versionerna under bygget. I våra pom-filer är versionen alltid satt till 0-SNAPSHOT för att det ska vara enkelt att utveckla men dessutom finns en motsvarande range som anger vilka versioner som är ok. Så om den senaste versionen av common som är byggd exempelvis har versionen 2.1.0-b9 och man i Webcert har angivit att rangen är `(,2.1.0]` så låser man versionen till 2.1.0-b9. Om man sedan bygger 2.1.0-b10 av common och bygger om Webcert så uppdateras versionen till den versionen. I testbygget används bara -bXX versioner.
 	
 	* Låsningen görs enligt följande:
 		```
