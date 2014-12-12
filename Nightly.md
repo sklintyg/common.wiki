@@ -33,25 +33,25 @@ Bygget körs enligt följande:
 		```
 		
 	* **Observera** att vi använder properties för att definiera versionerna och att de properties som vi vill uppdatera i bygget måste anges i pom-filen under build:
-	``` xml
-	<plugin>
-	  <groupId>org.codehaus.mojo</groupId>
-	  <artifactId>versions-maven-plugin</artifactId>
-	  <configuration>
-	    <includeProperties>
-	      common.version, intygstjanst.version
-	    </includeProperties>
-	    <properties>
-	      <property>
-	        <name>common.version</name>
-	        <version>${common.version.range}</version>
-	      </property>
-	      <property>
-	        <name>intygstjanst.version</name>
-	        <version>${intygstjanst.version.range}</version>
-	      </property>
-	      ...
-	```
+		``` xml
+		<plugin>
+		  <groupId>org.codehaus.mojo</groupId>
+		  <artifactId>versions-maven-plugin</artifactId>
+		  <configuration>
+		    <includeProperties>
+		      common.version, intygstjanst.version
+		    </includeProperties>
+		    <properties>
+		      <property>
+		        <name>common.version</name>
+		        <version>${common.version.range}</version>
+		      </property>
+		      <property>
+		        <name>intygstjanst.version</name>
+		        <version>${intygstjanst.version.range}</version>
+		      </property>
+		      ...
+		```
 
 5. **Bygg koden enligt följande**
 	
