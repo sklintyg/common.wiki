@@ -78,7 +78,7 @@ Därefter kommer bygget att köras enligt följande:
 		```
 
 6. **Om bygget lyckades**
-	* Publicera de byggda artifakterna till [RELEASE-repot](http://repository-callistasoftware.forge.cloudbees.com/snapshot/)
+	* Publicera de byggda artifakterna till [RELEASE-repot](http://repository-callistasoftware.forge.cloudbees.com/release/)
 
 7. **Om bygget misslyckades**
 	* Skicka mail till utvecklarna
