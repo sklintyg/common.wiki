@@ -129,7 +129,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 	* Sök på **Checkstyle-IDEA**
 	* Välj **Install plugin**
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
-	* Lägg till en ny konfiguration och välj `common/build/tools/src/main/resources/checkstyle/checkstyle.xml`
+	* Lägg till en ny konfiguration och välj `common-pom/build-tools/src/main/resources/checkstyle/checkstyle.xml`
 	* Kryss i att den ska vara **Active**
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
 	* Välj **Checkstyle** ▸ **Real-time scan**
@@ -140,7 +140,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
 * Kryssa i **Enable**
 * Kryssa i **Use config files**
-	* Lägg till en custom configuration file och välj `common/build/tools/src/main/resources/jshint/.jshintrc`
+	* Lägg till en custom configuration file och välj `common-pom/build-tools/src/main/resources/jshint/.jshintrc`
 
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
