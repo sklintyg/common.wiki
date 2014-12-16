@@ -58,7 +58,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 	* Klicka på **New…**
 	* Välj **Type** = `External Configuration`
 	* Ange **Name** = `Inera`
-	* Välj `common/build/tools/src/main/resources/checkstyle/checkstyle.xml` som **Location**
+	* Välj `common-pom/build-tools/src/main/resources/checkstyle/checkstyle.xml` som **Location**
 	* Avsluta med **OK**
 	* Välj den nya konfigurationen och klicka på **Set as Default**
 * För alla projekt
@@ -73,7 +73,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Gå till **Eclipse** ▸ **Preferences** ▸ **JSHint**
 	* Klicka i **Enable JSHint errors**
 * Gå till **Eclipse** ▸ **Preferences** ▸ **JSHint** ▸ **Configuration**
-	* Klicka på **Import** och välj `common/build/tools/src/main/resources/jshint/.jshintrc`
+	* Klicka på **Import** och välj `common-pom/build-tools/src/main/resources/jshint/.jshintrc`
 * För alla projekt med JavaScript
 	* Gå till **Project** ▸ **Properties** ▸ **JSHint**
 	* Under **Enable JSHint for these files and folders** klicka på **Add** och lägg till att matcha `*.js` i mappen `src` och alla dess undermappar.
