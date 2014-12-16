@@ -29,14 +29,14 @@ MAVEN_OPTS=-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 ## Hämta och bygg alla projekt
 Alla projekt kan hämtas och byggas för sig själva enligt instruktionerna i respektive projekt. Om man kommer att jobba med alla projekt så kan man köra följande kommandon för att hämta hem och bygga samtliga projekt:
 ```
-$ git clone git@github.com:sklintyg/common-pom.git
-$ git clone git@github.com:sklintyg/common.git
-$ git clone git@github.com:sklintyg/tools.git
-$ git clone git@github.com:sklintyg/schemas.git
-$ git clone git@github.com:sklintyg/intygstyper.git
-$ git clone git@github.com:sklintyg/intygstjanst.git
-$ git clone git@github.com:sklintyg/minaintyg.git
-$ git clone git@github.com:sklintyg/webcert.git
+$ git clone https://github.com/sklintyg/common-pom.git
+$ git clone https://github.com/sklintyg/common.git
+$ git clone https://github.com/sklintyg/tools.git
+$ git clone https://github.com/sklintyg/schemas.git
+$ git clone https://github.com/sklintyg/intygstyper.git
+$ git clone https://github.com/sklintyg/intygstjanst.git
+$ git clone https://github.com/sklintyg/minaintyg.git
+$ git clone https://github.com/sklintyg/webcert.git
 
 $ cd tools/build
 $ ./buildAll.sh
