@@ -35,7 +35,7 @@ Därefter kommer bygget att köras enligt följande:
 		mvn versions:set -DnewVersion=$WEBCERT_VERSION-b$BUILD_NUMBER
 		```
 		
-	* Om projektet innehåller flera artifakter med olika livscykler, t.ex. schemas, så körs detta kommando för respektive pom-fil.
+	* Om projektet innehåller flera artifakter med olika livscykler, t.ex. schemas, så finns det ett bygge för varje artifakt.
 
 4. **Lås beroenden**
 
