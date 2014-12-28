@@ -43,8 +43,10 @@ Därefter kommer bygget att köras enligt följande:
 	
 	* Låsningen görs enligt följande:
 		```
-		mvn versions:update-properties -Ptest
+		mvn initialize versions:update-properties -Pbeta-only
 		```
+
+		Anledningen till att vi kör initialize här är att vi packar upp konfigurationsfiler i initialize-steget som används för att begränsa versionerna till beta-versioner.
 		
 	* **Observera** att vi använder properties för att definiera versionerna och att de properties som vi vill uppdatera i bygget måste anges i pom-filen under build:
 		``` xml
