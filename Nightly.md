@@ -12,7 +12,7 @@ Bygget körs enligt följande:
 
 3. **Uppdatera pom-filerna med den angivna versionen**
 	
-	Alla byggen som skapas av nightly-bygget får den version som anges i konfigurationen men dessutom lägger bygget på `-aNN` där `NN` är det aktuella byggnumret. Det gör att vi hela tiden får unika versioner. Så om man t.ex. anger 2.0.0 som version så kommer den fulla versionen t.ex. vara 2.0.0-a12. Byggnumret är ett löpnummer som **inte** nollställs per version.
+	Vilken version bygget får anges i konfigurationen. Till skillnad från test-bygget så anger man inte versionen som en parameter eftersom de nattliga byggena körs automatiskt. Därför måste man uppdatera versionsnumret manuellt i byggkonfigurationen när man påbörjar arbetet med en ny release. Förutom versionen man bygger så lägger vi även på `-aNN` där `NN` är det aktuella byggnumret. Det gör att vi hela tiden får unika versioner. Så om man t.ex. anger 2.0.0 som version så kommer den fulla versionen t.ex. vara 2.0.0-a12. Byggnumret är ett löpnummer som **inte** nollställs per version.
 	
 	* Versionsnumret sätts enligt följande:
 		```
