@@ -29,9 +29,11 @@ Bygget körs enligt följande:
 	
 	* Låsningen görs enligt följande:
 		```
-		mvn versions:update-properties -Pnightly
+		mvn initialize versions:update-properties -Palpha-only
 		```
-		
+
+		Anledningen till att vi kör initialize här är att vi packar upp konfigurationsfiler i initialize-steget som används för att begränsa versionerna till alpha-versioner.
+
 	* **Observera** att vi använder properties för att definiera versionerna och att de properties som vi vill uppdatera i bygget måste anges i pom-filen under build:
 		``` xml
 		<plugin>
@@ -56,8 +58,10 @@ Bygget körs enligt följande:
 5. **Bygg koden enligt följande**
 	
 	```
-	mvn checkstyle:checkstyle findbugs:findbugs install -U
+	mvn initialize checkstyle:checkstyle install -U
 	```
+
+	Anledningen till att vi kör initialize här är att vi packar upp konfigurationsfiler i initialize-steget som används av Checkstyle.
 
 6. **Kör FitNesse-testerna**
 
