@@ -16,7 +16,7 @@ Bygget körs enligt följande:
 	
 	* Versionsnumret sätts enligt följande:
 		```
-		mvn versions:set -DnewVersion=2.0.0-b$BUILD_NUMBER
+		mvn versions:set -DnewVersion=2.0.0-a$BUILD_NUMBER
 		```
 		
 	* **Observera** att detta måste uppdateras när vi börjar jobba med nästa version.
