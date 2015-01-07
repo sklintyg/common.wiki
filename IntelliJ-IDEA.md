@@ -107,8 +107,8 @@ Skapa en konfiguration enligt följande:
 
 	```
 	-Dspring.profiles.active=dev
-	-Dcredentials.file=<webcert-path>/web/credentials.properties
-	-Dwebcert.config.file=<webcert-path>/web/config.properties
+	-Dcredentials.file=<webcert-path>/web/webcert-dummy-credentials.properties
+	-Dwebcert.config.file=<webcert-path>/web/webcert-dev.properties
 	-Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
 	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 	-Dwebcert.useMinifiedJavaScript=false
