@@ -1,7 +1,5 @@
 Våra repon byggs i följande ordning:
 
-***
-
 common-pom (när den ändrats) 
 common 
 schemas 
