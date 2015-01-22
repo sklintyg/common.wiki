@@ -8,6 +8,7 @@ schemas
 
 intygstyper
 
+
 Sedan kan dessa byggas samtidigt när ovanstående är gjort i rätt ordning:
 
 intygstjänst | webcert | minaintyg
