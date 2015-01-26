@@ -103,14 +103,14 @@ Skapa en konfiguration enligt följande:
 * Ändra url:en till `http://localhost:9088/welcome.jsp`
 * Sätt JMX port till `1099`.
 * Kryssa i att `modules/jmx.mod` ska vara aktiv.
-* Lägg till följande parametrar under **VM options** (ersätt `<webcert-path>` med din lokala sökväg till webcert-projektet)
+* Lägg till följande parametrar under **VM options** (ersätt `<webcert-path>` med din lokala sökväg till webcert-projektet). OBS! Notera / i början på sökvägen för webcert.resources.folder om du kör windows.
 
 	```
 	-Dspring.profiles.active=dev
 	-Dcredentials.file=<webcert-path>/web/webcert-dummy-credentials.properties
 	-Dwebcert.config.file=<webcert-path>/web/webcert-dev.properties
 	-Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
-	-Dwebcert.resources.folder=<webcert-path>/src/main/resources
+	-Dwebcert.resources.folder=/<webcert-path>/src/main/resources
 	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 	-Dwebcert.useMinifiedJavaScript=false
 	```
