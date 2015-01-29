@@ -3,7 +3,7 @@
 	* [Eclipse](Eclipse)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
 * [Bygga release](Bygga-release)
-        * [Byggordning] Byggordning
+        * [Byggordning](Byggordning)
 * [Jenkins](Jenkins)
 	* [Develop](Develop)
 	* [Nightly](Nightly)
