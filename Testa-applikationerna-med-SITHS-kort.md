@@ -18,3 +18,5 @@ Hämta kortläsare och testkort på Inera eller Callista göteborg.
 Inera har två kort:  
 Eva Karlsson Gustafsson, Vårdadministratör  
 Linda Karlsson, Får det ej att funka? Fel behörigheter?  
+
+Göteborg har följande kort:  
