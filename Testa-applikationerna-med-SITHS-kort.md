@@ -10,6 +10,7 @@ Alternativt specifika versioner för SLL och Region Halland (6.0.3 special):
 http://service.secmaker.com/siths/  
 
 Senaste versionen 6.1.2 stöder bara IE8 och IE9 i windows vista så den fungerar nog inte (har ej testat).  
+https://service.secmaker.com/secure/siths/siths_download.aspx
 
 # Testkort  
 
