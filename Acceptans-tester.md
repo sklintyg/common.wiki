@@ -32,6 +32,10 @@ Följande profiler definieras av samtliga projekt:
 * **nmt** projektets testmiljö hos NMT.
 * **ssh-tunnel** förutsätter att lokala SSH-port-tunnlar satts upp mot relevanta servrar (port 18080 för intygstjänsten, och port 28080 för webcert).
 
+**Observera:** Då vissa av dessa servrar använder https, och servrarna kräver stark autentisering, kan JCE Unlimited Strength behöva installeras för att köra testerna mot dessa servrar.
+* [jce för Java 7](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html) 
+* [jce för Java 8](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) 
+
 ## Exekvering av acceptanstester
 
 Wiki sajten listar alla acceptanstester. Ett test kan utföras genom att trycka på Test knappen på varje acceptanstest.
