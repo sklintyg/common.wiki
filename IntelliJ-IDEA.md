@@ -174,6 +174,6 @@ För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättr
 ### Properties-filer
 Java API deklarerar att metoden `load(InputStream)` och store(OutputStream, String) i klassen java.util.Properties ska använda ISO-8859-1 som encoding för input/output stream. 
 
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **Default encodings for properties files**
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **Default encoding for properties files**
 	* Välj **ISO-8859-1**
 
