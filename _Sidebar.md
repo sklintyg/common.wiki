@@ -3,6 +3,7 @@
 	* [Eclipse](Eclipse)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
 * [Acceptans-tester](Acceptans-tester)
+* [Testa med SITHS](Testa med SITHS)
 * [Bygga release](Bygga-release)
 	* [Byggordning](Byggordning)
 * [Jenkins](Jenkins)
