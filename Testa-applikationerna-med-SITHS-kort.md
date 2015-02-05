@@ -25,4 +25,5 @@ Linda Karlsson, Får det ej att funka? Fel behörigheter?
 
 Göteborg har följande kort:  
 
-Förvaltningen på Inera har fler kort.
+Förvaltningen på Inera har fler kort:
+"NMT har en uppsättning testkort som vi har satt upp. Vi har läkare som har rättighet att skriva och signera samt även annan sjukvårdspersonal med medarbetaruppdrag vård och behandling men som inte är läkare. De kan skriva intyg men inte signera."
