@@ -2,6 +2,7 @@
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [Eclipse](Eclipse)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
+* [Acceptanstester](Acceptanstester)
 * [Bygga release](Bygga-release)
 	* [Byggordning](Byggordning)
 * [Jenkins](Jenkins)
