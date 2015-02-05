@@ -9,7 +9,7 @@ http://www.e-identitet.se/index.php?page=net_id_download
 Alternativt specifika versioner för SLL och Region Halland (6.0.3 special):  
 http://service.secmaker.com/siths/  
 
-Senaste versionen 6.1.2 stöder bara IE8 och IE9 i windows vista så den fungerar nog inte (har ej testat).  
+Senaste versionen 6.1.2 stöder förutom IE 10, 11 och Safari, Firefox bara IE8 och IE9 i Windows Vista så den fungerar nog inte (har ej testat). Versionerna ovan fungerar i IE8 och IE9 för Windows 7.  
 https://service.secmaker.com/secure/siths/siths_download.aspx
 
 Se information om de olika versionerna på releasenotes här (webbläsarstöd och OS-stöd längst ner i releasenotesfilerna):  
