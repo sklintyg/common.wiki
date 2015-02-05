@@ -24,3 +24,5 @@ Eva Karlsson Gustafsson, Vårdadministratör
 Linda Karlsson, Får det ej att funka? Fel behörigheter?  
 
 Göteborg har följande kort:  
+
+Förvaltningen på Inera har fler kort.
