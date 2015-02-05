@@ -3,7 +3,7 @@
 	* [Eclipse](Eclipse)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
 * [Acceptans-tester](Acceptans-tester)
-* [Testa med SITHS](Testa med SITHS)
+* [Testa applikationerna med SITHS kort](Testa applikationerna med SITHS kort)
 * [Bygga release](Bygga-release)
 	* [Byggordning](Byggordning)
 * [Jenkins](Jenkins)
