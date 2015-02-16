@@ -57,10 +57,14 @@ Skapa en konfiguration enligt följande:
 * Lägg till följande parametrar under **VM options** (ersätt `<intygstjanst-path>` med din lokala sökväg till intygstjanst-projektet)
 
 	```
-	-Dspring.profiles.active=dev
-	-Dcredentials.file=<intygstjanst-path>/web/credentials.properties
-	-Dcertificate.config.file=<intygstjanst-path>/web/config.properties
-	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
+        -Dspring.profiles.active=dev
+        -Dcredentials.file=<intygstjanst-path>/web/certificate-dummy-credentials.properties
+        -Dcertificate.config.file=<intygstjanst-path>/web/certificate-dev.properties
+        -Drecipient.config.file=<intygstjanst-path>/web/recipient-dev.properties
+        -Xms256m
+        -Xmx1024m
+        -XX:PermSize=256m
+        -XX:MaxPermSize=256m
 	```
 
 * Gå till **Deployment**
@@ -83,8 +87,11 @@ Skapa en konfiguration enligt följande:
 
 	```
 	-Dspring.profiles.active=dev
-	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
-	-Dminaintyg.useMinifiedJavaScript=false
+        -Dminaintyg.useMinifiedJavaScript=false
+	-Xms256m 
+        -Xmx1024m 
+        -XX:PermSize=256m
+        -XX:MaxPermSize=256m	
 	```
 
 * Gå till **Deployment**
@@ -111,8 +118,11 @@ Skapa en konfiguration enligt följande:
 	-Dwebcert.config.file=<webcert-path>/web/webcert-dev.properties
 	-Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
 	-Dwebcert.resources.folder=/<webcert-path>/src/main/resources
-	-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
 	-Dwebcert.useMinifiedJavaScript=false
+	-Xms256m 
+        -Xmx1024m 
+        -XX:PermSize=256m 
+        -XX:MaxPermSize=256m
 	```
 
 * Gå till **Deployment**
@@ -176,4 +186,3 @@ Java API deklarerar att metoden `load(InputStream)` och store(OutputStream, Stri
 
 * Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **Default encoding for properties files**
 	* Välj **ISO-8859-1**
-
