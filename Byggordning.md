@@ -7,6 +7,7 @@ schemas (på cloudbees byggs de individuella projekten nedan istället för bara
 * intyg-schemas-ehrlogstore-test  
 * intyg-schemas-insuranceprocess-test  
 * intyg-schemas-itintegration-test  
+
 intygstyper  
 
 Sedan kan dessa byggas samtidigt när ovanstående är gjort i rätt ordning:  
