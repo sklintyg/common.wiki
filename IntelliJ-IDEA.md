@@ -86,9 +86,9 @@ Skapa en konfiguration enligt följande:
 * Lägg till följande parametrar under **VM options**
 
 	```
-	-Dspring.profiles.active=dev
+        -Dspring.profiles.active=dev
         -Dminaintyg.useMinifiedJavaScript=false
-	-Xms256m 
+        -Xms256m 
         -Xmx1024m 
         -XX:PermSize=256m
         -XX:MaxPermSize=256m	
@@ -113,13 +113,13 @@ Skapa en konfiguration enligt följande:
 * Lägg till följande parametrar under **VM options** (ersätt `<webcert-path>` med din lokala sökväg till webcert-projektet). OBS! Notera / i början på sökvägen för webcert.resources.folder om du kör windows.
 
 	```
-	-Dspring.profiles.active=dev
-	-Dcredentials.file=<webcert-path>/web/webcert-dummy-credentials.properties
-	-Dwebcert.config.file=<webcert-path>/web/webcert-dev.properties
-	-Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
-	-Dwebcert.resources.folder=/<webcert-path>/src/main/resources
-	-Dwebcert.useMinifiedJavaScript=false
-	-Xms256m 
+        -Dspring.profiles.active=dev
+        -Dcredentials.file=<webcert-path>/web/webcert-dummy-credentials.properties
+        -Dwebcert.config.file=<webcert-path>/web/webcert-dev.properties
+        -Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
+        -Dwebcert.resources.folder=/<webcert-path>/src/main/resources
+        -Dwebcert.useMinifiedJavaScript=false
+        -Xms256m 
         -Xmx1024m 
         -XX:PermSize=256m 
         -XX:MaxPermSize=256m
