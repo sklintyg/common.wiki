@@ -58,8 +58,9 @@ Skapa en konfiguration enligt följande:
 
 	```
         -Dspring.profiles.active=dev
-        -Dcredentials.file=<intygstjanst-path>/web/certificate-dummy-credentials.properties
+        -Dcredentials.file=<intygstjanst-path>/web/certificate-credentials.properties
         -Dcertificate.config.file=<intygstjanst-path>/web/certificate-dev.properties
+        -Dcertificate.logback.file=<intygstjanst-path>/web/certificate-logback.properties
         -Drecipient.config.file=<intygstjanst-path>/web/recipient-dev.properties
         -Xms256m
         -Xmx1024m
@@ -87,9 +88,12 @@ Skapa en konfiguration enligt följande:
 
 	```
         -Dspring.profiles.active=dev
+        -Dcredentials.file=<minaintyg-path>/web/minaintyg-credentials.properties
+        -Dminaintyg.config.file=<minaintyg-path>/web/minaintyg-dev.properties
+        -Dminaintyg.logback.file=<minaintyg-path>/web/minaintyg-logback.xml
         -Dminaintyg.useMinifiedJavaScript=false
-        -Xms256m 
-        -Xmx1024m 
+        -Xms256m
+        -Xmx1024m
         -XX:PermSize=256m
         -XX:MaxPermSize=256m	
 	```
@@ -114,7 +118,7 @@ Skapa en konfiguration enligt följande:
 
 	```
         -Dspring.profiles.active=dev
-        -Dcredentials.file=<webcert-path>/web/webcert-dummy-credentials.properties
+        -Dcredentials.file=<webcert-path>/web/webcert-credentials.properties
         -Dwebcert.config.file=<webcert-path>/web/webcert-dev.properties
         -Dwebcert.logback.file=<webcert-path>/web/webcert-logback.xml
         -Dwebcert.resources.folder=/<webcert-path>/src/main/resources
