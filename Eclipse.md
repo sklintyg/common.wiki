@@ -41,7 +41,7 @@ Importera alla projekt enligt följande:
 >     * **Project** = `citizen-web`
 >     * **Port** = `8088`
 >     * **Context** = `/`
->     * **Additional Jetty.xml** = `your/path/citizen-web/src/main/webapp/WEB-INF/jetty-context.xml`
+>     * **Additional Jetty.xml** = `<your-path>/minaintyg/web/src/main/webapp/WEB-INF/jetty-context.xml`
 > 2. Under fliken **Source Monitor List**, lägg till alla modulers webjars-mappar under **Custom Scan Folder and Files**
 > 3. Under fliken **Environment**, lägg till en variabel `spring.profiles.active=dev`.
 > 4. Under fliken **Environment**, lägg till en variabel `minaintyg.useMinifiedJavaScript=false`.
