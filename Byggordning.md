@@ -8,6 +8,7 @@ schemas (på cloudbees måste de individuella projekten nedan byggas individuelt
 * intyg-schemas-insuranceprocess-test  
 * intyg-schemas-itintegration-test  
 
+tools
 intygstyper  
 
 Sedan kan dessa byggas samtidigt när ovanstående är gjort i rätt ordning:  
