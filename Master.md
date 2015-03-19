@@ -4,7 +4,7 @@ Detta bygge är betydligt mycket mer komplicerat än develop-bygget eftersom man
 
 Bygget triggas manuellt från Jenkins och är parametriserat. Det innebär att när man startar bygget behöver man ange ett antal parametrar som används vid bygget. Dessa är normalt sett versionen som ska byggas och vilken profil som ska användas. Vissa repositoryn har artifakter med olika release-cykler och då behöver man ange versionen för alla artifakter.
 
-För att starta ett testbygge går man till master-tabben väljer **Build with parameters** för det projekt man vill bygga.
+För att starta ett bygge går man till master-tabben väljer **Build with parameters** för det projekt man vill bygga.
 
 ![Build Master](images/build-master.png)
 
