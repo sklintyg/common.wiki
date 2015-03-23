@@ -2,7 +2,7 @@ Våra repon byggs i följande ordning:
 
 common-pom (när den ändrats)  
 common  
-schemas (på cloudbees måste de individuella projekten nedan byggas individuelt, istället för bara schemas)
+schemas (på Cloudbees måste de individuella projekten nedan byggas individuelt, istället för bara schemas)
 * intyg-schemas-common-test  
 * intyg-schemas-clinicalprocess-test  
 * intyg-schemas-ehrlogstore-test  
