@@ -7,7 +7,7 @@
 ### Annotated Tags
 Creating an annotated tag in Git is simple. The easiest way is to specify -a when you run the tag command:
 
-    $ git tag -a v1.0.6 -m 'Release version 1.0.6'
+    $ git tag -a v1.0.6 -m 'Release version v1.0.6'
     $ git tag
     v1.0.4
     v1.0.5
