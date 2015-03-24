@@ -12,3 +12,4 @@
 	* [Test](Test)
 	* [Master](Master)
 * [Deployment] (Deployment)
+* [Taggning] (Tagging)
