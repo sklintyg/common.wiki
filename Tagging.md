@@ -32,6 +32,7 @@ Use this format when creating tags
     $ git tag -a <repo-name>-<version> -m 'Release version <version>'
 
 Sample:
+
     $ git tag -a common-pom-1.0.6 -m 'Release version 1.0.6'
     $ git tag -a common-2.1.0-RC1 -m 'Release version 2.1.0-RC1'
     $ git tag -a schemas-2.1.0-RC1 -m 'Release version 2.1.0-RC1'
