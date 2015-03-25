@@ -1,9 +1,13 @@
 Provisionering av miljöer och driftsättning görs med Ansible 
 >http://www.ansible.com/home
 
-För windows se cygwin-installation här: 
+För Windows se cygwin-installation här: 
 > https://servercheck.in/blog/running-ansible-within-windows).
 
+För Mac OS X (om du använder brew för att installera verktyg/applikationer):
+
+    $ brew install ansible
+    
 Provisioneringen är uppdelad i tre lager:
 * Installation av grundläggande infrastruktur (MySQL, Java, ActiveMQ, Tomcat, Apache)
 * Provisionering av applikationsresurser (resurser, köer i tomcat etc.)
@@ -31,3 +35,8 @@ Följande kommandon ger exempel på provisionering respektive driftsättning av 
 
     # Driftsättning av webcert i demo-miljön
     webcert/ansible> ansible-playbook -i hosts_demo deploy.yml
+
+&nbsp;
+
+>**NOTE:**
+>Provisionering och driftsättning behöver endast göras till demo-miljön _(hosts_demo)_. De nattliga byggena gör automatisk installation till testmiljön _(hosts_test)_.
