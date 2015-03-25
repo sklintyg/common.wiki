@@ -26,7 +26,7 @@ Or if you have a lot of tags that you want to push up at once, you can also use 
 
     $ git push --tags
 
-### Tag naming convention
+### Tags naming convention
 Use this format when creating tags
 
     $ git tag -a <repo-name>-<version> -m 'Release version <version>'
