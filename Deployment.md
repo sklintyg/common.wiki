@@ -1,4 +1,9 @@
-Provisionering av miljöer och driftsättning görs med Ansible (se http://www.ansible.com/home. För windows se cygwin-installation här: https://servercheck.in/blog/running-ansible-within-windows).
+Provisionering av miljöer och driftsättning görs med Ansible 
+>http://www.ansible.com/home
+
+För windows se cygwin-installation här: 
+> https://servercheck.in/blog/running-ansible-within-windows).
+
 Provisioneringen är uppdelad i tre lager:
 * Installation av grundläggande infrastruktur (MySQL, Java, ActiveMQ, Tomcat, Apache)
 * Provisionering av applikationsresurser (resurser, köer i tomcat etc.)
