@@ -26,7 +26,7 @@ En Sprint-release byggs direkt från `develop`-branchen med Jenkins.
 
 1. Se till att alla utvecklare har pushat all kod som ska med till `develop`-branchen och att alla tester, inklusive FitNesse, går grönt.
 
-2. Starta ett testbygge i Jenkins och ange `origin/develop` som branch och 2.0.0 som version. Mer information om hur du startar ett testbygge i Jenkins hittar du [här](Test).
+2. Starta ett testbygge i Jenkins och ange `origin/develop` som branch och 2.0.0 som version. Mer information om hur du startar ett testbygge i Jenkins hittar du [här](https://github.com/sklintyg/common/wiki/Test).
 
 ### Test-release
 
@@ -41,17 +41,20 @@ En Test-release gör man när man börjar göra sig redo för att släppa en ver
 	$ git push origin release/v2.0.0
 	```
 	
-3. Starta ett testbygge i Jenkins och ange `origin/release/v2.0.0` som branch och 2.0.0 som version. Mer information om hur du startar ett testbygge i Jenkins hittar du [här](Test).
+3. Starta ett testbygge i Jenkins och ange `origin/release/v2.0.0` som branch och 2.0.0 som version. Mer information om hur du startar ett testbygge i Jenkins hittar du [här](https://github.com/sklintyg/common/wiki/Test).
 
-4. Klar
+4. När testrapporterna kommer in så fixas alla buggar direkt i release/v2.0.0 branchen och om man vill kan man upprepa steg 3 ovan för att skapa nya byggen till testarna tills koden är stabil. Dessa buggfixar kommer automatiskt att mergas tillbaka till develop-branchen när man gör ett riktigt bygge senare men om det drar ut på tiden kan man merga under tiden.
 
-När testrapporterna kommer in så fixas alla buggar direkt i release/v2.0.0 branchen och om man vill kan man upprepa steg 3 ovan för att skapa nya byggen till testarna tills koden är stabil. Dessa buggfixar kommer automatiskt att mergas tillbaka till develop-branchen när man gör ett riktigt bygge senare men om det drar ut på tiden kan man merga under tiden.
+    ```
+    $ git checkout develop
+    $ git merge release/v2.0.0
+    $ git push origin release/v2.0.0 // TODO: Vad är korrekt syntax
+    ```
 
-```
-$ git checkout develop
-$ git merge release/v2.0.0
-$ git push origin release/v2.0.0 // TODO: Vad är korrekt syntax
-```
+5. När man tar ut en test-release görs det för att förbereda inför en stundande release och allt i `sista-stund-arbete` görs enligt punkt 4. För att `develop`-branchen ska kunna gå vidare behöver man uppdatera versionsnumrena som finns satta i de nattliga byggena. Ifall ett bygge har version 2.0.0 satt i sin konfiguration så ska det sättas till det nya versionsnumret, t.ex. 2.1.0.
+
+6. Klar
+
 
 ### Riktig release
 
@@ -69,7 +72,7 @@ Det normala flödet när man skapar en riktig release är att man först skapar 
 	$ git push origin develop // TODO: Vad är korrekt syntax
 	```
 
-4. Starta ett masterbygge i Jenkins och ange 2.0.0 som version. Mer information om hur du startar ett masterbygge i Jenkins hittar du [här](Master).
+4. Starta ett masterbygge i Jenkins och ange 2.0.0 som version. Mer information om hur du startar ett masterbygge i Jenkins hittar du [här](https://github.com/sklintyg/common/wiki/Master).
 	
 5. Installera bygget i QA och verifera att allt fungerar.
 
@@ -90,11 +93,11 @@ En Hotfix-release är precis som en riktig release med den skillnaden att istäl
 
 2. Arbeta i `hotfix/v2.0.1`-branchen och fixa de fel som behöver fixas. Se till att alla är pushat och att alla tester, inklusive FitNesse, går grönt.
 
-3. Starta ett testbygge i Jenkins och ange `origin/hotfix/v2.0.1` som branch och 2.0.1 som version. Mer information om hur du startar ett testbygge i Jenkins hittar du [här](Test).
+3. Starta ett testbygge i Jenkins och ange `origin/hotfix/v2.0.1` som branch och 2.0.1 som version. Mer information om hur du startar ett testbygge i Jenkins hittar du [här](https://github.com/sklintyg/common/wiki/Test).
 
-3. Verifiera att allt fungerar och upprepa steg 2-3 till hotfixen känns bra. Se även till att den sista Test-releasen kan installeras och fungerar i QA.
+4. Verifiera att allt fungerar och upprepa steg 2-3 till hotfixen känns bra. Se även till att den sista Test-releasen kan installeras och fungerar i QA.
 
-4.  Använd git-flow för att slutföra hotfix-releasen.
+5.  Använd git-flow för att slutföra hotfix-releasen.
 
 	```
 	$ git flow hotfix finish v2.0.1
@@ -102,8 +105,8 @@ En Hotfix-release är precis som en riktig release med den skillnaden att istäl
 	$ git push origin develop // TODO: Vad är korrekt syntax
 	```
 
-5. Starta ett masterbygge i Jenkins och ange 2.0.1 som version. Mer information om hur du startar ett masterbygge i Jenkins hittar du [här](Master).
+6. Starta ett masterbygge i Jenkins och ange 2.0.1 som version. Mer information om hur du startar ett masterbygge i Jenkins hittar du [här](https://github.com/sklintyg/common/wiki/Master).
 	
-5. Installera bygget i QA och verifera att allt fungerar.
+7. Installera bygget i QA och verifera att allt fungerar.
 	
-6. Planera driftsättning.
+8. Planera driftsättning.
