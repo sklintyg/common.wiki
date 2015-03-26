@@ -28,15 +28,36 @@ Filerna _hosts_demo_ och _hosts_test_ definierar de noder som utgör projektets 
 
 Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de olika servrarna.
 
-Följande kommandon ger exempel på provisionering respektive driftsättning av en applikation:
+1. En deployment görs av en viss release. Se dokumentation för att [bygga release](Bygga-release).  
+ 
+2. Uppdatera deploy.yml med korrekt versionsnummer och branch.  
+    - intygstjanst/ansible/deploy.yml
+    - minaintyg/ansible/deploy.yml
+    - webcert/ansible/deploy.yml  
+    &nbsp;  
+    ```
+    version: 2.1.0-b27
+    config_version: release/v2.1.0
+    ```
 
+3. Följande kommandon ger exempel på provisionering respektive driftsättning av en applikation:
+
+    ```
     # Provisionering av resurser för webcert i demo-miljön
     webcert/ansible> ansible-playbook -i hosts_demo provision.yml
 
     # Driftsättning av webcert i demo-miljön
     webcert/ansible> ansible-playbook -i hosts_demo deploy.yml
+    ```
+
+4. Pusha in förändringar av deploy.yml till respektive repo med texten
+
+   "Bumped version to 2.1.0-b27"
+
+5. Klar
 
 &nbsp;
 
->**NOTE:**
->Provisionering och driftsättning behöver endast göras till demo-miljön _(hosts_demo)_. De nattliga byggena gör automatisk installation till testmiljön _(hosts_test)_.
+>**NOTE:**  
+>Till demo-miljön _(hosts_demo)_ behövs en manuell deployment enligt ovan göras.  
+>Till test-miljön _(hosts_test)_ gör de nattliga byggena automatisk deployment av det senaste som finns på `develop`-branchen.
