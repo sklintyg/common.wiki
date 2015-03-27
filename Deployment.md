@@ -52,7 +52,7 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
 
 4. Pusha in förändringar av deploy.yml till respektive repo med texten
 
-   "Bumped version to 2.1.0-b27"
+   "Bumped version to 2.1.0-RC1"
 
 5. Klar
 
