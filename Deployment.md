@@ -40,7 +40,11 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
     config_version: release/v2.1.0
     ```
 
-3. Följande kommandon ger exempel på provisionering respektive driftsättning av en applikation:
+3. Pusha in förändringar av deploy.yml till respektive repo med texten
+
+   "Bumped version to 2.1.0-RC1"
+
+4. Kör följande kommando för provisionering och driftsättning av applikation:
 
     ```
     # Provisionering av resurser för webcert i demo-miljön
@@ -49,10 +53,6 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
     # Driftsättning av webcert i demo-miljön
     webcert/ansible> ansible-playbook -i hosts_demo deploy.yml
     ```
-
-4. Pusha in förändringar av deploy.yml till respektive repo med texten
-
-   "Bumped version to 2.1.0-RC1"
 
 5. Klar
 
