@@ -36,7 +36,7 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
     - webcert/ansible/deploy.yml  
     &nbsp;  
     ```
-    version: 2.1.0-b27
+    version: 2.1.0-RC1
     config_version: release/v2.1.0
     ```
 
