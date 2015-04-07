@@ -74,6 +74,7 @@ Det normala flödet när man skapar en riktig release är att man först skapar 
 	```
 	$ git flow release finish v2.0.0
 	$ git push origin master    #push current HEAD to remote master branch
+	$ git push origin v2.0.0    #push tag to remote
 	$ git push origin develop   #push current HEAD to remote develop branch
 	```
 
