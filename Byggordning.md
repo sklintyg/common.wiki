@@ -9,10 +9,10 @@ Våra repon byggs i följande ordning:
     * intyg-schemas-ehrlogstore  
     * intyg-schemas-insuranceprocess 
     * intyg-schemas-itintegration  
+
 3. common
 4. tools  
 5. intygstyper  
-
 6. Sedan kan dessa byggas samtidigt när ovanstående är gjort i rätt ordning:  
     * intygstjänst
     * minaintyg
