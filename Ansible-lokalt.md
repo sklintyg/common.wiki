@@ -60,7 +60,7 @@ För att komma in på servern så man kan editera authorized_keys, kör man enkl
 
 vilket gör att man kommer in direkt. Annars är användarnamn och lösenord 'vagrant'.
 
-Man behöver också ta reda på IP-adressen för respektive instans, mer specifikt dess LAN-ip så man kan ange detta senare i olika filer ansible använder. Enklast är att kanske att lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
+Man behöver också ta reda på IP-adressen för respektive instans, mer specifikt dess LAN-ip så man kan ange detta senare som --extra-vars till Ansible. Enklast är att kanske att lista nätverksinterfacen och hitta den IP-adress som börjar på 192.168.
 
     ifconfig
     
@@ -76,33 +76,34 @@ Innan vi kör igång med playbooks är det sunt att testa så Ansible kommer åt
 
 Filen hosts_dev bör finnas incheckad under /tools/ansible
 
-        [apache]
-        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
-        minaintyg-dev ansible_ssh_host=192.168.0.139 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
-        webcert-dev ansible_ssh_host=192.168.0.136 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+                [apache]
+        intygstjanst-dev ansible_ssh_host={{intygstjanstUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        minaintyg-dev ansible_ssh_host={{minaintygUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host={{webcertUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
         
         [tomcat]
-        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
-        minaintyg-dev ansible_ssh_host=192.168.0.139 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
-        webcert-dev ansible_ssh_host=192.168.0.136 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        intygstjanst-dev ansible_ssh_host={{intygstjanstUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        minaintyg-dev ansible_ssh_host={{minaintygUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host={{webcertUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
         
         [activemq]
-        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
-        webcert-dev ansible_ssh_host=192.168.0.136 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        intygstjanst-dev ansible_ssh_host={{intygstjanstUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host={{webcertUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
         
         [mysql]
-        intygstjanst-dev ansible_ssh_host=192.168.0.137 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
-        webcert-dev ansible_ssh_host=192.168.0.136 ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        intygstjanst-dev ansible_ssh_host={{intygstjanstUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
+        webcert-dev ansible_ssh_host={{webcertUrl}} ansible_ssh_user=vagrant ansible_ssh_port=22 ansible_ssh_private_key_file=~/.ssh/id_rsa
 
 
-I ovanstående fil har jag knappat in IP-numret för respektive målmiljö samt pekar ut en påhittad privat nyckel.
+
+Notera att IP-adress för respektive målmiljö har parameteriserats. Sökväg till privat nyckel kan behöva justeras till vad man har i sin lokala miljö.
 
 #### Pinga miljön
-Nu är det äntligen dags att testa. Gå till katalogen %INTYG_HOME%/tools/ansible och skriv följande:
+Nu är det äntligen dags att testa. Gå till katalogen %INTYG_HOME%/tools/ansible och skriv följande, med IP-nummer utbytta till dina egna:
 
-    ansible tomcat -m ping -i hosts_dev
+    ansible tomcat -m ping -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
-Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 'tomcat' och exekvera modulen (-m) 'ping' utifrån Inventory-listan i hosts-filen 'hosts_dev'. Om allt går bra så kommer tre svar:
+Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 'tomcat' och exekvera modulen (-m) 'ping' utifrån Inventory-listan i hosts-filen 'hosts_dev' med IP-adresserna dynamiskt applicerade. Om allt går bra så kommer tre svar:
 
     intygstjanst-dev | success >> {
         "changed": false, 
@@ -121,7 +122,7 @@ Ansible kommer nu försöka ansluta till alla målmiljöer tillhörande gruppen 
 
 Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppnå kan man förstås också exekvera kommandon direkt på kommandoraden (-a "kommando") i målmiljön genom ansible. Testa att lista innehållet på filsystemet i hemkatalogen på målmiljöerna.
 
-    ansible tomcat -a "ls -la" -i hosts_dev 
+    ansible tomcat -a "ls -la" -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137" 
         
     webcert-dev | success | rc=0 >>
     total 40
@@ -136,54 +137,38 @@ Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppn
 ## Användning av 'dev' ansible environment konfiguration
 (_'dev' i denna kontext skall ej förväxlas med Spring profiles som vi exempelvis sätter mha -Dspring.profiles-active_)
 
-### Placeholders, IP-adresser i -dev filer
-En uppsättning "dev" filer skall finnas incheckade:
-
-- /tools/ansible/hosts_dev
-- /tools/ansible/host_vars/intygstjanst-dev
-- /tools/ansible/host_vars/minaintyg-dev
-- /tools/ansible/host_vars/webcert-dev
-- /intygstjanst/ansible/hosts_dev
-- /intygstjanst/ansible/host_vars/intygstjanst-dev
-- /minaintyg/ansible/hosts_dev
-- /minaintyg/ansible/host_vars/minaintyg-dev
-- /webcert/ansible/hosts_dev
-- /webcert/ansible/host_vars/webcert-dev
-
-Man får just nu manuellt gå igenom dessa och ändra till de IP-adresser man fått för respektive miljö av Vagrant. Man kan också behöva korrigera namnet på sin privata ssh-nyckel samt ssh-port/användarnamn ifall man använder någon annan virtualiseringsteknologi än den i denna guide.
-
 ### Exekvering av playbooks
-Man delar upp arbetet med att skapa en målmiljö i tre logiska delar:
-1. Installera mjukvara
-2. Provisionering av respektive applikation
-3. Deployment av respektive applikation
+Man delar upp arbetet med att skapa en målmiljö i tre logiska steg:
+1 Installera mjukvara
+2 Provisionering av respektive applikation
+3 Deployment av respektive applikation
 
-Del 1 & 2 går bra att köra med "dev"-ansatsen medan del 3 f.n. inte fungerar eftersom den kräver "dev"-kataloger i respektive delsystems "-konfiguration" projekt. Vid tillfälle bör vi lägga till dessa kataloger så vi enklare kan sätta upp en hel test- eller demolik miljö på lokal laptop.
+Steg 1 & 2 går bra att köra med "dev"-ansatsen medan del 3 f.n. inte fungerar eftersom den kräver "dev"-kataloger i respektive delsystems "-konfiguration" projekt. Vid tillfälle bör vi lägga till dessa kataloger så vi enklare kan sätta upp en hel test- eller demolik miljö på lokal laptop.
 
 För att starta arbetet, gå till /tools/ansible och kör följande:
 
-    ansible-playbook provision.yml -i hosts_dev
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
 Detta tar en stund då en del mjukvara kan behöva laddas hem och installeras på respektive målmaskin.
 
 Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert och mina sidor.
 
     ## Change directory to /intygstjanst/ansible
-    ansible-playbook provision.yml -i hosts_dev
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
     ## Change directory to /webcert/ansible
-    ansible-playbook provision.yml -i hosts_dev
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
     ## Change directory to /minaintyg/ansible
-    ansible-playbook provision.yml -i hosts_dev
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
 Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte fungera fullständigt då det inte finns några konfigurationsmappar för "dev" under respektive delsystems "-konfiguration" repo, men man kan förstås köra för att testa av exekveringen av Ansible-jobben i sig etc.
 
     ## Change directory to /intygstjanst/ansible
-    ansible-playbook deploy.yml -i hosts_dev
+    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
     ## Change directory to /webcert/ansible
-    ansible-playbook deploy.yml -i hosts_dev
+    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
 
     ## Change directory to /minaintyg/ansible
-    ansible-playbook deploy.yml -i hosts_dev
+    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
