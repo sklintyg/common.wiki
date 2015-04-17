@@ -23,7 +23,7 @@ För att installera tilläggsmodulerna ovan för Ansible, skriv följande i din 
     ansible-galaxy install geerlingguy.mysql
     ansible-galaxy install geerlingguy.apache
 
-Installation av t.ex. Virtualbox och Vagrant får man läsa på om någon annanstans.
+Installation av Virtualbox och Vagrant får man läsa på om någon annanstans.
 
 ## Virtuella maskiner
 Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla Vagrant-fil för att boota målmiljöerna:
