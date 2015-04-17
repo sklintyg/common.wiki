@@ -14,3 +14,4 @@
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [Eclipse](Eclipse)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
+        * [Ansible lokalt](Ansible lokalt)
