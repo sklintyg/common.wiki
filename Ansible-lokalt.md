@@ -139,9 +139,9 @@ Om det inte finns någon lämplig ansible-modul för det ändamål man vill uppn
 
 ### Exekvering av playbooks
 Man delar upp arbetet med att skapa en målmiljö i tre logiska steg:
-1 Installera mjukvara
-2 Provisionering av respektive applikation
-3 Deployment av respektive applikation
+- 1 Installera mjukvara
+- 2 Provisionering av respektive applikation
+- 3 Deployment av respektive applikation
 
 Steg 1 & 2 går bra att köra med "dev"-ansatsen medan del 3 f.n. inte fungerar eftersom den kräver "dev"-kataloger i respektive delsystems "-konfiguration" projekt. Vid tillfälle bör vi lägga till dessa kataloger så vi enklare kan sätta upp en hel test- eller demolik miljö på lokal laptop.
 
