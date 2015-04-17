@@ -154,21 +154,22 @@ Detta tar en stund då en del mjukvara kan behöva laddas hem och installeras p�
 Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert och mina sidor.
 
     ## Change directory to /intygstjanst/ansible
-    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136"
 
     ## Change directory to /webcert/ansible
-    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "webcertUrl=192.168.0.137"
 
     ## Change directory to /minaintyg/ansible
-    ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
+    ansible-playbook provision.yml -i hosts_dev --extra-vars "minaintygUrl=192.168.0.139"
 
 Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte fungera fullständigt då det inte finns några konfigurationsmappar för "dev" under respektive delsystems "-konfiguration" repo, men man kan förstås köra för att testa av exekveringen av Ansible-jobben i sig etc.
 
     ## Change directory to /intygstjanst/ansible
-    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
+    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136"
 
     ## Change directory to /webcert/ansible
-    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
+    ansible-playbook deploy.yml -i hosts_dev --extra-vars "webcertUrl=192.168.0.137"
 
     ## Change directory to /minaintyg/ansible
-    ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136 minaintygUrl=192.168.0.139 webcertUrl=192.168.0.137"
+    ansible-playbook deploy.yml -i hosts_dev --extra-vars "minaintygUrl=192.168.0.139"
+
