@@ -38,4 +38,4 @@ Våra repon byggs i följande ordning:
 6. Sedan kan dessa byggas samtidigt när ovanstående är gjort i rätt ordning:  
     * intygstjänst
     * minaintyg
-    * webcert
+    * webcert (byggs med profilen v3.0)
