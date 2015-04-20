@@ -1,6 +1,6 @@
 # Komma igång med ansible på egna virtuella maskiner
 
-**OBS**
+**OBSERVERA**
 Det går f.n. inte att få tjänsterna att köra med ansatsen i detta dokument. Bl.a. så kräver "dev" profilen H2-databas medan vi i den här ansatsen vill köra MySQL. Se avsnitt längst ned med TODO items. 
 
 Däremot fungerar denna ansats fint för att jobba/testa med Ansible och uppsättning av miljöer.
@@ -151,7 +151,7 @@ Man delar upp arbetet med att skapa en målmiljö i tre logiska steg:
 - 2 Provisionering av respektive applikation
 - 3 Deployment av respektive applikation
 
-Steg 1 & 2 går bra att köra med "dev"-ansatsen medan del 3 f.n. inte fungerar eftersom den kräver "dev"-kataloger i respektive delsystems "-konfiguration" projekt. Vid tillfälle bör vi lägga till dessa kataloger så vi enklare kan sätta upp en hel test- eller demolik miljö på lokal laptop.
+Steg 1 & 2 går bra att köra med "dev"-ansatsen medan del 3 f.n. inte fungerar fullt ut av olika anledning, se TODO längst ned på denna wikisida.
 
 För att starta arbetet, gå till /tools/ansible och kör följande:
 
@@ -159,7 +159,7 @@ För att starta arbetet, gå till /tools/ansible och kör följande:
 
 Detta tar en stund då en del mjukvara kan behöva laddas hem och installeras på respektive målmaskin.
 
-Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert och mina sidor.
+Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert och mina sidor. Observera att det är i detta steg som respektive konfigurations-repository för webcert, intygstjänst och mina sidor checkas ut från GIT. Då dessa har krypterade filer i sig behöver kryptonyckeln finnas tillgänglig på förväntad plats så git-crypt kan låsa upp respektive repo.
 
     ## Change directory to /intygstjanst/ansible
     ansible-playbook provision.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136"
@@ -170,7 +170,7 @@ Sedan kan vi provisionera vidare respektive delprojekt - intygstjansten, webcert
     ## Change directory to /minaintyg/ansible
     ansible-playbook provision.yml -i hosts_dev --extra-vars "minaintygUrl=192.168.0.139"
 
-Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte fungera fullständigt då det inte finns några konfigurationsmappar för "dev" under respektive delsystems "-konfiguration" repo, men man kan förstås köra för att testa av exekveringen av Ansible-jobben i sig etc.
+Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte fungera fullständigt, se TODO längst ned i denna wikisida. Men man kan förstås köra för att testa av exekveringen av Ansible-jobben i sig etc.
 
     ## Change directory to /intygstjanst/ansible
     ansible-playbook deploy.yml -i hosts_dev --extra-vars "intygstjanstUrl=192.168.0.136"
