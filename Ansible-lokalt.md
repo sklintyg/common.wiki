@@ -32,6 +32,9 @@ Installera Virtualbox och Vagrant. Jag använder sedan följande extremt enkla V
       config.vm.provision "shell", inline: "echo Ready"
       config.vm.box = "ubuntu/trusty64"  
       config.vm.network "public_network"
+      config.vm.provider "virtualbox" do |v|
+          v.memory = 1536
+      end
      
       config.vm.define "webcert" do |webcert|
      
