@@ -185,4 +185,5 @@ Slutligen kan vi (försöka) deploya respektive applikation. Detta kommer inte f
 Några saker återstår att ordna för att få en helt körbar och fungerande miljö med denna ansats
 - Eftersom vi kör med "dev" som Spring-profil förväntar sig tjänsterna en H2-databas. Vi bör tillse att MySQL skall vara förväntad databas i den här ansatsen. Detta gäller Intygstjanst och Webcert. Hur man rent praktiskt tacklar detta får vi kika på. Önskvärt beteende bör vara som nuvarande "dev" men med MySQL istället för H2.
 - Webcert har problem att starta LogSender: Configuration problem: Unable to locate Spring NamespaceHandler for XML schema namespace [http://activemq.apache.org/schema/core] Offending resource: class path resource [log-sender-activemq-config.xml]
+- Kolla över nyckelhantering och avkryptering av konfigurations-repon för 'dev'
 - Ovanstående är de fel som just nu loggas vid uppstart av intygstjanst, minaintyg och webcert. Ifall dessa löses är det givetvis sannolikt att nya fel upptäcks som då får hanteras.
