@@ -3,6 +3,8 @@
 **OBS**
 Det går f.n. inte att få tjänsterna att köra med ansatsen i detta dokument. Bl.a. så kräver "dev" profilen H2-databas medan vi i den här ansatsen vill köra MySQL. Se avsnitt längst ned med TODO items. 
 
+Däremot fungerar denna ansats fint för att jobba/testa med Ansible och uppsättning av miljöer.
+
 ### Grundförutsättningar
 Denna guide använder exempel med Virtualbox och Vagrant. Man kan givetvis anpassa sig och använda riktiga servrar eller annan virtualiseringsteknologi om så önskas.
 
