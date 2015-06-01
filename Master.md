@@ -20,6 +20,11 @@ Därefter kommer bygget att köras enligt följande:
 
 2. **Hämta den senaste koden från** `master`**-branchen**
 
+	Master-bygget används för att bygga flera olika typer av releaser och därför behöver man ange vilken branch man ska bygga från. T.ex.
+	
+	* `origin/release/x.x.x` om man ska bygga en release från en release-branch
+	* `origin/hotfix/x.x.x` om man ska bygga en release från en hotfix-branch
+
 3. **Uppdatera pom-filerna med den angivna versionen**
 	* Versionsnumret sätts enligt följande:
 		```
