@@ -20,11 +20,7 @@ Därefter kommer bygget att köras enligt följande:
 
 2. **Hämta den senaste koden från den angivna branchen**
 
-	Testbygget kan användas för att bygga flera olika typer av releaser och därför behöver man ange vilken branch man ska bygga från. T.ex.
-	
-	* `origin/develop` om man ska bygga en sprint-release
-	* `origin/release/x.x.x` om man ska bygga en release från en release-branch
-	* `origin/hotfix/x.x.x` om man ska bygga en release från en hotfix-branch
+	Testbygget används för att bygga nattliga releaser och sprint-releaser från origin/develop.
 
 3. **Uppdatera pom-filerna med den angivna versionen**
 	
