@@ -36,7 +36,7 @@ Därefter kommer bygget att köras enligt följande:
 	* Versionsnumret har följande utseende:
 		```
 		Skarp release: 1.0.0
-                Release candidate: 1.0.0-RC1
+		Release candidate: 1.0.0-RC1
 		```
 
 4. **Lås beroenden**
