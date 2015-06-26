@@ -4,6 +4,16 @@
     v1.0.4
     v1.0.5
 
+### Getting Tags
+
+Make tags exist locally
+
+    $ git fetch --tags
+
+Checkout a tag by executing
+
+    $ git checkout tags/<tag_name>
+
 ### Annotated Tags
 Creating an annotated tag in Git is simple. The easiest way is to specify -a when you run the tag command:
 
