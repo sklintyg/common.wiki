@@ -37,7 +37,7 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
     &nbsp;  
     ```
     version: 2.1.0-RC1
-    config_version: release/v2.1.0
+    config_version: master
     ```
 
 3. Pusha in förändringar av deploy.yml till respektive repo med texten
