@@ -18,6 +18,8 @@ Våra repon byggs i följande ordning:
     
     Följande byggen kan köras _samtidigt_:
     
+    * intyg-schemas-privatepractitioner
+    * intyg-schemas-privatepractitioner-terms
     
     _NOT: När byggena intyg-schemas-* får sina fixa versioner kommer även dessa endast behöva byggas ifall det gjorts en förändring i versioneringen._
    
