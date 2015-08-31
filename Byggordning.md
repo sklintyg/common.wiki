@@ -12,12 +12,12 @@ Våra repon byggs i följande ordning:
     * rivta-schemas-insuranceprocess 
     * rivta-schemas-ehrlogstore  
     * rivta-schemas-itintegration  
-    
-    Följande byggen kan köras _samtidigt_:
-    
     * intyg-schemas-clinicalprocess  
     * intyg-schemas-insuranceprocess 
     * intyg-schemas-transportstyrelsen  
+    
+    Följande byggen kan köras _samtidigt_:
+    
     
     _NOT: När byggena intyg-schemas-* får sina fixa versioner kommer även dessa endast behöva byggas ifall det gjorts en förändring i versioneringen._
    
