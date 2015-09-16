@@ -4,7 +4,7 @@ Denna sida beskriver hur man konfigurerar [IntelliJ IDEA v14](https://www.jetbra
 För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets parent-pom:ar genom att välja **Open…** och peka ut t.ex. `webcert/pom.xml`. Vilket projekt man väljer spelar inte så stor roll utöver att det är där som IntelliJ:s projektfiler kommer att sparas och det avgör även namnet på projektet.
 
 ### Importera alla övriga projekt
-När Webcert är på plats så lägger man till övriga projekt genom att välja **File** ▸ **Import module…** Därefter pekar man ut parent-pom:en för respektive projekt, ett i taget, och trycka sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
+När Webcert är på plats så lägger man till övriga projekt genom att välja **File | New | Module from Existing Sources.** Därefter pekar man ut parent-pom:en för respektive projekt, ett i taget, och trycka sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
 
 * common
 * common-pom 
@@ -19,7 +19,7 @@ Man kan låta IntelliJ söka rekursivt men eftersom den hittar fler pom:ar än d
 När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför verktygsfönstret **Maven Projects** och klicka på **Generate Sources and Update Folders For All Projects**
 
 ## Konfigurera Jetty
-För att enkelt kunna köra, debugga och deploya om applikationerna är det bästa att starta dem direkt på Jetty-servrar direkt från IntelliJ. IntelliJ har inget bra sätt att ställa om vilken port Jetty kör på utan förlitar sig på Jettys inbyggda mekanism. Det betyder att för att kunna köra Intygstjänsten, Mina intyg och Webcert samtidigt på olika portar behöver man ladda ner Jetty 9.1.x och packa upp den i tre olika kataloger, t.ex:
+För att enkelt kunna köra, debugga och deploya om applikationerna är det bästa att starta dem direkt på Jetty-servrar direkt från IntelliJ. IntelliJ har inget bra sätt att ställa om vilken port Jetty kör på utan förlitar sig på Jettys inbyggda mekanism ("-Djetty.port=8100” verkar inte bita). Det betyder att för att kunna köra Intygstjänsten, Mina intyg och Webcert samtidigt på olika portar behöver man ladda ner Jetty 9.1.x (9.3.x kräver Java 8 och 9.2.x startar inte upp ordentligt) och packa upp den i tre olika kataloger, t.ex:
 
 * jetty-9.1.1.v20140108-intygstjansten
 * jetty-9.1.1.v20140108-minaintyg
