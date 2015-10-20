@@ -14,6 +14,15 @@ För att undvika "merge bubbles" och för att få en linjär git history använd
 
 Se även <http://stevenharman.net/git-pull-with-automatic-rebase> för mer info.
 
+### Commit-meddelanden
+
+Projektet har enats om ett gemensamt mönster för att få enhetliga commit-meddelanden. Framförallt möjliggör detta en tydlig koppling melllan implementerade JIRA-ärenden och git-commiter. För att alla ska komma ihåg att skriva commit-meddelanden i enlighet med detta mönster finns en kontroll i alla develop-byggen (d.v.s. continuous integration-byggena) som fallerar bygget om commit-meddelandet inte är korrekt.
+
+Mönstret som ska följas är "JIRA-ÄRENDE:Vad jag gjort", t.ex "WEBCERT-123: Bättre transaktionssemantik" eller "INTYG-321: tagit bort oanvänd klass". Om commiten in berör något särskilt JIRA-ärende kan man använda något av prfixen "DEVENV:", "BUILDENV:" eller "TESTENV:".
+
+För att vara säker på att inte behöva revidera en commit efter att den pushats till byggservern, kan man lägga in en commit-hook som kontrollerar commit-meddelandet i sina egna git-repositories. Hook-scriptet ligger i underprojektet tools: <srcdir>/tools/build/git/commit-msg. Kopiera detta script till .git/hooks i samtliga git-projekt, så kommer det inte att gå att skriva ett felaktigt commit-meddelande, och därigenom får man en tidigare varning.
+
+
 ### Java
 Alla textfiler ska sparas som UTF-8 och miljöer skall köra med UTF-8 vilket inte är Windows standard för teckenkodning. Man kan instruera Java att använda UTF-8 genom att sätta följande miljövariabel:
 ```
