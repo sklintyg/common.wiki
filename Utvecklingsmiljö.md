@@ -20,7 +20,7 @@ Projektet har enats om ett gemensamt mönster för att få enhetliga commit-medd
 
 Mönstret som ska följas är "JIRA-ÄRENDE:Vad jag gjort", t.ex "WEBCERT-123: Bättre transaktionssemantik" eller "INTYG-321: tagit bort oanvänd klass". Om commiten in berör något särskilt JIRA-ärende kan man använda något av prfixen "DEVENV:", "BUILDENV:" eller "TESTENV:".
 
-För att vara säker på att inte behöva revidera en commit efter att den pushats till byggservern, kan man lägga in en commit-hook som kontrollerar commit-meddelandet i sina egna git-repositories. Hook-scriptet ligger i underprojektet tools: <srcdir>/tools/build/git/commit-msg. Kopiera detta script till .git/hooks i samtliga git-projekt, så kommer det inte att gå att skriva ett felaktigt commit-meddelande, och därigenom får man en tidigare varning.
+För att vara säker på att inte behöva revidera en commit efter att den pushats till byggservern, kan man lägga in en commit-hook som kontrollerar commit-meddelandet i sina egna git-repositories. Hook-scriptet ligger i underprojektet tools: <srcdir>/tools/build/git/commit-msg. Länka detta script till .git/hooks i samtliga git-projekt, så kommer det inte att gå att skriva ett felaktigt commit-meddelande, och därigenom får man en tidigare varning.
 
 
 ### Java
