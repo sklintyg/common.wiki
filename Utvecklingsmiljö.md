@@ -54,7 +54,7 @@ $ ./buildAll.sh
 ## Kvalitetsverktyg
 
 ### Checkstyle
-Konfiguration för Checkstyle finns incheckad under `common-pom/build-tools/src/main/resources/checkstyle`. Checkstyle körs som en del av det nattliga byggena. I stora drag använder vi default-konfigurationen men vi har gjort följande ändringar:
+Konfiguration för Checkstyle finns incheckad under `common/build-tools/src/main/resources/checkstyle`. Checkstyle körs som en del av det nattliga byggena. I stora drag använder vi default-konfigurationen men vi har gjort följande ändringar:
 
 | Regel | Åtgärd |
 | :--- | :----- |
