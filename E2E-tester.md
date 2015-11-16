@@ -24,3 +24,18 @@ If you are having trouble running your Selenium installation, try updating the C
 
 ## Skapa tester
 E2E-testerna ligger i `<webcert>/web/src/test/e2e`. Likt fitnesse/geb/groovy-upplägget finns här page-filer och spec-filer där man skapar sidrepresentationer och testspecifikationer för att beskriva testerna.
+
+# Länkar Protractor
+
+Angular protractor API  
+https://angular.github.io/protractor/#/api
+
+Angular protractor FAQ  
+https://angular.github.io/protractor/#/faq
+
+Protractor testing  
+http://www.ng-newsletter.com/posts/practical-protractor.html
+(Särskilt avsnittet om Strategy en bit ner)
+
+Angular E2E  
+https://docs.angularjs.org/guide/e2e-testing
