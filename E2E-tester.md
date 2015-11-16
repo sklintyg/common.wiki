@@ -34,7 +34,7 @@ Angular protractor FAQ
 https://angular.github.io/protractor/#/faq
 
 Protractor testing  
-http://www.ng-newsletter.com/posts/practical-protractor.html
+http://www.ng-newsletter.com/posts/practical-protractor.html  
 (Särskilt avsnittet om Strategy en bit ner)
 
 Angular E2E  
