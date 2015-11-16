@@ -2,8 +2,8 @@
 E2E-tester via Grunt och Protractor.
 
 ## Installation IntelliJ IDEA
-1. Installera Nodejsplugin om den inte redan är det (Settings->Plugins).
-1.1 (Valfritt) Installera tredjeparts plugin "ddescriber" (Settings->Plugins->Browse repositories) för att enkelt kunna slå på och av tester man vill köra. (OBS. verkar var buggig på windows för tillfället.. v3.3 hoppas på fix)
+1. Installera Nodejsplugin om den inte redan är det (Settings->Plugins).  
+1.1 (Valfritt) Installera tredjeparts-pluginen "ddescriber" (Settings->Plugins->Browse repositories) för att enkelt kunna slå på och av tester man vill köra. (OBS. verkar var buggig på windows för tillfället (v3.3) hoppas på fix)
 2. Installera Nodejs 4.2.x lokalt (projektet kräver 0.12.x så skapa en separat installation att använda med protractor, annars fungerar inte debugging med senaste nodejspluginen).
 3. Kör `<webcert>/node_modules/protractor/bin/webdriver-manager update` för att få en kompatibel webdriver om det saknas.
 
