@@ -17,7 +17,7 @@ Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js
 1. Ställ dig i `<webcert>/web`.
 2. Kör `grunt e2e` i terminal eller starta tasken **e2e** med IDEAs grunt runner.
 
-Testerna körs i firefox. För närvarande. Enligt docs kan man köra i chroem om man startar chromedriver med följande kommando:
+Testerna körs i firefox. För närvarande. Enligt docs kan man köra i Chrome om man startar chromedriver med följande kommando (har ej testat detta än):
 
 `./node_modules/protractor/bin/webdriver-manager start
 If you are having trouble running your Selenium installation, try updating the ChromeDriver by downloading the latest version here.` (http://chromedriver.storage.googleapis.com/)
