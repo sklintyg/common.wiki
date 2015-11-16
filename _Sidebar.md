@@ -9,6 +9,7 @@
 	* [Test](Test)
 	* [Master](Master)
 * Test
+    * [E2E-tester-(Grunt-protractor)](E2E-tester-(Grunt-protractor)
     * [Acceptans-tester](Acceptans-tester)
     * [Testa applikationerna med SITHS kort](Testa applikationerna med SITHS kort)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
