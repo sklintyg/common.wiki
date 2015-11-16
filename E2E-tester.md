@@ -1,4 +1,4 @@
-# E2E-tester GUI
+# E2E-tester
 E2E-tester via Grunt och Protractor.
 
 ## Installation IntelliJ IDEA
