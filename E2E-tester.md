@@ -6,9 +6,9 @@ E2E-tester via Grunt och Protractor.
 2. Installera Nodejs 4.2.x lokalt (projektet kräver 0.12.x så skapa en separat installation att använda med protractor, annars fungerar inte debugging med senaste nodejspluginen).
 
 ### Skapa Run Configuration för Node.js
-Node interpreter: `<path-to-node.exe (4.2.x, node binary OSX, linux)>`.
-Working directory: `<webcert>/web`.
-Javascript file: `node_modules\protractor\lib\cli.js`.
+Node interpreter: `<path-to-node.exe (4.2.x, node binary OSX, linux)>`.  
+Working directory: `<webcert>/web`.  
+Javascript file: `node_modules\protractor\lib\cli.js`.  
 Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js`.
 
 ## Köra testerna
