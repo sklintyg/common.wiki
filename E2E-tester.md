@@ -17,5 +17,10 @@ Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js
 1. Ställ dig i `<webcert>/web`.
 2. Kör `grunt e2e` i terminal eller starta tasken **e2e** med IDEAs grunt runner.
 
+Testerna körs i firefox. För närvarande. Enligt docs kan man köra i chroem om man startar chromedriver med följande kommando:
+
+`./node_modules/protractor/bin/webdriver-manager start
+If you are having trouble running your Selenium installation, try updating the ChromeDriver by downloading the latest version here.` (http://chromedriver.storage.googleapis.com/)
+
 ## Skapa tester
 E2E-testerna ligger i `<webcert>/web/src/test/e2e`. Likt fitnesse/geb/groovy-upplägget finns här page-filer och spec-filer där man skapar sidrepresentationer och testspecifikationer för att beskriva testerna.
