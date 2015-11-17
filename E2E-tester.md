@@ -27,6 +27,9 @@ E2E-testerna ligger i `<webcert>/web/src/test/e2e`. Likt fitnesse/geb/groovy-upp
 
 # Lästips Angular/Protractor-testing
 
+Angular protractor API Overview  
+https://angular.github.io/protractor/#/api-overview  
+
 Angular protractor API  
 https://angular.github.io/protractor/#/api
 
