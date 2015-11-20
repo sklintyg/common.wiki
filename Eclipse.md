@@ -28,6 +28,8 @@ Importera alla projekt enligt följande:
 
 **TODO**: Ersätt denna gamla information med en som fungerar idag.
 
+OBS! Fr.o.m. WC 4.1.0 (develop) krävs Jetty 9.2 eller senare
+
 > Lägg till Run Configuration(s)
 > 
 > 1. Under **Help** ▸ **Install new software…** klicka **Add…** och lägg till **Run Jetty Run**, `http://run-jetty-run.googlecode.com/svn/trunk/updatesite`. Installera **Run Jetty Run Feature** och **RunJettyRun Jetty8 Support**.
