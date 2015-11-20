@@ -25,7 +25,14 @@ E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägg
 
 Applikationens page-representationer ligger i:
 `webcert\test`
-`webcert\web\src\main\webapp` (tillsammans med motsvarande templatefil (html)
+`webcert\web\src\main\webapp\**` (tillsammans med motsvarande template (html)
+
+## Debugging cli
+Använd browser.pause(), console.log etc.
+https://github.com/angular/protractor/blob/master/docs/debugging.md
+
+## Debugging IDEA
+Starta din Run Configuration i Debug-läge och använd breakpoints etc som vanligt.
 
 # Lästips Angular/Protractor-testing
 
