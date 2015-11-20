@@ -18,7 +18,7 @@ Man kan låta IntelliJ söka rekursivt men eftersom den hittar fler pom:ar än d
 
 När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför verktygsfönstret **Maven Projects** och klicka på **Generate Sources and Update Folders For All Projects**
 
-## Konfigurera Jetty
+## Konfigurera Jetty för WC 4.0.0 eller tidigare
 För att enkelt kunna köra, debugga och deploya om applikationerna är det bästa att starta dem direkt på Jetty-servrar direkt från IntelliJ. IntelliJ har inget bra sätt att ställa om vilken port Jetty kör på utan förlitar sig på Jettys inbyggda mekanism ("-Djetty.port=8100” verkar inte bita). Det betyder att för att kunna köra Intygstjänsten, Mina intyg och Webcert samtidigt på olika portar behöver man ladda ner Jetty 9.1.x (9.3.x kräver Java 8 och 9.2.x startar inte upp ordentligt) och packa upp den i tre olika kataloger, t.ex:
 
 * jetty-9.1.1.v20140108-intygstjansten
@@ -33,16 +33,44 @@ Justera därefter portarna i `$JETTY_HOME/start.d/http.ini` enligt följande:
 
 Ladda ner och lägg in följande filer i `$JETTY_HOME/lib/ext` i alla tre Jetty-installationerna:
 
-* <http://repo1.maven.org/maven2/org/apache/activemq/activemq-client/5.8.0/activemq-client-5.8.0.jar>
+* <http://repo1.maven.org/maven2/org/apache/activemq/activemq-client/5.8.0/activemq-client-5.9.1.jar>
 * <http://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.6.4/slf4j-api-1.6.4.jar>
 * <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-jms_1.1_spec/1.1.1/geronimo-jms_1.1_spec-1.1.1.jar>
 * <http://repo1.maven.org/maven2/org/fusesource/hawtbuf/hawtbuf/1.9/hawtbuf-1.9.jar>
 * <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.jar>
 * <https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.24/mysql-connector-java-5.1.24.jar>
-* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.8.0/activemq-broker-5.8.0.jar>
+* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.8.0/activemq-broker-5.9.1.jar>
 * <https://repo1.maven.org/maven2/com/h2database/h2/1.3.174/h2-1.3.174.jar>
 
 Lägg slutligen till alla dessa installationer till IntelliJ genom att gå till  **Intellij IDEA** ▸ **Preferences** ▸ **Build, Execution, Deployment** ▸ **Application Servers** och lägga till en ny **Jetty Server** för alla tre Jetty-installationerna. Ge dem lämpliga namn.
+
+
+## Konfigurera Jetty för WC 4.1.0 eller senare
+Se ovan, men Jetty 9.2 eller senare krävs då vi gått över till Java 8. Ladda ner Jetty 9.3.x och packa upp den i tre olika kataloger, t.ex:
+
+* jetty-9.3.6.v20151106-intygstjansten
+* jetty-9.3.6.v20151106-minaintyg
+* jetty-9.3.6.v20151106-webcert
+
+Justera därefter portarna i `$JETTY_HOME/start.d/http.ini` enligt följande:
+
+* Intygstjänsten: `jetty.port=8080`
+* Mina intyg: `jetty.port=8088`
+* Webcert: `jetty.port=9088`
+
+Ladda ner och lägg in följande filer i `$JETTY_HOME/lib/ext` i alla tre Jetty-installationerna:
+
+* <http://repo1.maven.org/maven2/org/apache/activemq/activemq-client/5.9.1/activemq-client-5.9.1.jar>
+* <http://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.6.4/slf4j-api-1.6.4.jar>
+* <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-jms_1.1_spec/1.1.1/geronimo-jms_1.1_spec-1.1.1.jar>
+* <http://repo1.maven.org/maven2/org/fusesource/hawtbuf/hawtbuf/1.9/hawtbuf-1.9.jar>
+* <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.jar>
+* <https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.24/mysql-connector-java-5.1.24.jar>
+* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.8.0/activemq-broker-5.9.1.jar>
+* <https://repo1.maven.org/maven2/com/h2database/h2/1.3.174/h2-1.3.174.jar>
+
+Lägg slutligen till alla dessa installationer till IntelliJ genom att gå till  **Intellij IDEA** ▸ **Preferences** ▸ **Build, Execution, Deployment** ▸ **Application Servers** och lägga till en ny **Jetty Server** för alla tre Jetty-installationerna. Ge dem lämpliga namn.
+
 
 ### Intygstjänsten
 Skapa en konfiguration enligt följande:
