@@ -1,29 +1,31 @@
-# E2E-tester
+# E2E-tester för utvecklare
 E2E-tester via Grunt och Protractor.
 
+## Installation cli
+1. Gå till `webcert/test` och kör `npm install`
+
 ## Installation IntelliJ IDEA
-1. Installera Nodejsplugin om den inte redan är det (Settings->Plugins).  
-1.1 (Valfritt) Installera tredjeparts-pluginen "ddescriber" (Settings->Plugins->Browse repositories) för att enkelt kunna slå på och av tester man vill köra. (OBS. verkar var buggig på windows för tillfället (v3.3) hoppas på fix)
-2. Installera Nodejs 4.2.x lokalt (projektet kräver 0.12.x så skapa en separat installation att använda med protractor, annars fungerar inte debugging med senaste nodejspluginen).
-3. Kör `<webcert>/node_modules/protractor/bin/webdriver-manager update` för att få en kompatibel webdriver om det saknas.
+1. Installera Nodejs 4.2.x lokalt. Maven hämtar node 0.12.x vid bygge men du behöver en nyare version att peka ut i Run Configuration senare för att kunna debugga i IDEA).
+2. Gå till `Settings->Plugins` och installera Nodejs-pluginen (kan redan vara installerad).  
 
 ### Skapa Run Configuration för Node.js
-Node interpreter: `<path-to-node.exe (4.2.x, node binary OSX, linux)>`.  
-Working directory: `<webcert>/web`.  
+Node interpreter: `node` (sökväg till lokal 4.2.x node(.exe)).  
+Working directory: `webcert/web`.  
 Javascript file: `node_modules\protractor\lib\cli.js`.  
 Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js`.
 
 ## Köra testerna
-1. Ställ dig i `<webcert>/web`.
-2. Kör `grunt e2e` i terminal eller starta tasken **e2e** med IDEAs grunt runner.
+1. Ställ dig i `webcert/test`.
+2. Kör `grunt` i terminal eller starta din Run Configuration i IDEA.
 
-Testerna körs i firefox. För närvarande. Enligt docs kan man köra i Chrome om man startar chromedriver med följande kommando (har ej testat detta än):
-
-`./node_modules/protractor/bin/webdriver-manager start
-If you are having trouble running your Selenium installation, try updating the ChromeDriver by downloading the latest version here.` (http://chromedriver.storage.googleapis.com/)
+Testerna körs i firefox för närvarande. Chrome ej testat än.
 
 ## Skapa tester
-E2E-testerna ligger i `<webcert>/web/src/test/e2e`. Likt fitnesse/geb/groovy-upplägget finns här page-filer och spec-filer där man skapar sidrepresentationer och testspecifikationer för att beskriva testerna.
+E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägget finns här spec-filer där man skapar testspecifikationer för att beskriva testerna.
+
+Applikationens page-representationer ligger i:
+`webcert\test`
+`webcert\web\src\main\webapp` (tillsammans med motsvarande templatefil (html)
 
 # Lästips Angular/Protractor-testing
 
