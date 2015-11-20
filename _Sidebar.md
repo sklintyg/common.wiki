@@ -10,7 +10,7 @@
 	* [Master](Master)
 * Test
     * [E2E-tester](E2E-tester)
-    * [Acceptans-tester](Acceptans-tester)
+    * [Acceptans-tester (FitNesse)](Acceptans-tester)
     * [Testa applikationerna med SITHS kort](Testa applikationerna med SITHS kort)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [Eclipse](Eclipse)
