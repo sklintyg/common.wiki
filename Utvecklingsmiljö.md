@@ -4,7 +4,7 @@ Denna sida innehåller grundläggande instruktioner för hur man konfigurerar si
 Utöver lämplig IDE (utvecklarna har hittills främst valt IntelliJ IDEA eller Eclipse) krävs att följande verkyg är installerade för att kunna arbeta med projekten.
 
 * Git – <http://www.git-scm.com/downloads>
-* Java SE 7 – <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
+* Java SE 8 – <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
 * Apache Maven 3.2.2 – <http://maven.apache.org/download.cgi>
 
 ### Git
@@ -32,8 +32,9 @@ JAVA_TOOL_OPTIONS=-Dfile.encoding="UTF-8"
 ### Maven
 Maven behöver mer minne än vad som är konfigurerat som default. Detta gör man genom att sätta följande miljövariabel:
 ```
-MAVEN_OPTS=-Xms256m -Xmx1024m -XX:PermSize=256m -XX:MaxPermSize=256m
+MAVEN_OPTS=-Xms256m -Xmx1024m
 ```
+Observera att vi inte anger PermGen längre då dessa inte nyttjas i Java 8.
 
 ## Hämta och bygg alla projekt
 Alla projekt kan hämtas och byggas för sig själva enligt instruktionerna i respektive projekt. Om man kommer att jobba med alla projekt så kan man köra följande kommandon för att hämta hem och bygga samtliga projekt:
