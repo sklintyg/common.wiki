@@ -8,9 +8,10 @@ För Mac OS X (om du använder brew för att installera verktyg/applikationer):
 
     $ brew install ansible
     
-Provisioneringen är uppdelad i tre lager:
+Provisioneringen är uppdelad i fyra lager:
 * Installation av grundläggande infrastruktur (MySQL, Java, ActiveMQ, Tomcat, Apache)
 * Provisionering av applikationsresurser (resurser, köer i tomcat etc.)
+* Avkryptering av konfigurations-repository
 * Deployment av applikationer
 
 ## Grundläggande infrastruktur
@@ -22,7 +23,7 @@ Provisionering och installation av mjukvaror görs via Ansible-playbooken 'provi
 ## Installation av applikationer
 Varje applikation har sedan en folder, _ansible_, som tillhandahåller två playbooks för provisionering och driftsättning.
 
-Playbooken 'provision.yml' provisionerar applikationsresurser, medans playbooken 'deploy.yml' installerar applikationerna.
+Playbooken 'provision.yml' provisionerar applikationsresurser, 'unlock_config_folder.yml' avkrypterar konfigurations-repositoryt medan playbooken 'deploy.yml' installerar applikationerna.
 
 Filerna _hosts_demo_ och _hosts_test_ definierar de noder som utgör projektets demo- respektive testmiljö. 
 
@@ -48,6 +49,11 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
 
     ```
     # Provisionering av resurser för webcert i demo-miljön
+    webcert/ansible> ansible-playbook -i hosts_demo provision.yml
+
+    # Avkryptering av konfigurationsfiler för webcert i demo-miljön
+    # OBS! Detta steg behöver bara köras en gång så länge man inte 
+    # explicit rensar /opt/inera/webcert-konfiguration på målmiljön
     webcert/ansible> ansible-playbook -i hosts_demo provision.yml
 
     # Driftsättning av webcert i demo-miljön
