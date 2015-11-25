@@ -42,7 +42,7 @@ https://angular.github.io/protractor/#/api-overview
 Angular protractor API  
 https://angular.github.io/protractor/#/api
 
-Protractor page objects and suites
+Protractor page objects and suites  
 https://angular.github.io/protractor/#/page-objects  
 
 Angular protractor FAQ  
