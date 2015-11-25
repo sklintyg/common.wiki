@@ -1,14 +1,14 @@
 # E2E-tester för utvecklare
 E2E-tester via Grunt och Protractor.
 
-## Installation
+# Installation
 Gå till `webcert/test` och kör `npm install` i din terminal.
 
-### Installation IntelliJ IDEA (valfritt)
+## Installation IntelliJ IDEA (valfritt)
 1. Installera Nodejs 4.2.x lokalt. Maven hämtar node 0.12.x vid bygge men du behöver en nyare version att peka ut i Run Configuration senare för att kunna debugga i IDEA. Tänker du bara köra protractor i cli så räcker 0.12.x.
 2. Gå till `Settings->Plugins` och installera Nodejs-pluginen (kan redan vara installerad).  
 
-#### Skapa Run Configuration för Node.js
+### Skapa Run Configuration för Node.js
 Node interpreter: `node` (sökväg till lokal 4.2.x node(.exe)).  
 Working directory: `webcert/web`.  
 Javascript file: `node_modules\protractor\lib\cli.js`.  
