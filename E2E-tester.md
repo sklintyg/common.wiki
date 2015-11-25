@@ -29,7 +29,7 @@ E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägg
 
 Applikationens page-representationer ligger i:
 `webcert\test\intygpages`  
-`webcert\web\src\main\webapp\**` (tillsammans med motsvarande template (html)
+`webcert\web\src\main\webapp\**\*.page.js` (tillsammans med motsvarande template (html)
 
 ## Debugging cli
 Använd browser.pause(), console.log etc.
