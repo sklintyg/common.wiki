@@ -2,7 +2,7 @@
 E2E-tester via Grunt och Protractor.
 
 ## Installation
-Gå till `webcert/test` och kör `npm install` på commandline.
+Gå till `webcert/test` och kör `npm install` i din terminal.
 
 ### Installation IntelliJ IDEA (valfritt)
 1. Installera Nodejs 4.2.x lokalt. Maven hämtar node 0.12.x vid bygge men du behöver en nyare version att peka ut i Run Configuration senare för att kunna debugga i IDEA. Tänker du bara köra protractor i cli så räcker 0.12.x.
