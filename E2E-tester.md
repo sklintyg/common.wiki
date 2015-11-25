@@ -22,7 +22,7 @@ Testerna körs med node/grunt. Testerna körs endast i firefox för närvarande.
 2. Kör `grunt`
 
 ## Köra testerna i IDEA
-1. Starta din Run Configuration i IDEA.  
+Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
 ## Skapa tester
 E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägget finns här spec-filer där man skapar testspecifikationer för att beskriva testerna.
