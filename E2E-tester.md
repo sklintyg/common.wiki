@@ -5,7 +5,7 @@ E2E-tester via Grunt och Protractor.
 1. Gå till `webcert/test` och kör `npm install`
 
 ## Installation IntelliJ IDEA
-1. Installera Nodejs 4.2.x lokalt. Maven hämtar node 0.12.x vid bygge men du behöver en nyare version att peka ut i Run Configuration senare för att kunna debugga i IDEA).
+1. Installera Nodejs 4.2.x lokalt. Maven hämtar node 0.12.x vid bygge men du behöver en nyare version att peka ut i Run Configuration senare för att kunna debugga i IDEA. Tänker du bara köra protractor i cli så räcker 0.12.x.
 2. Gå till `Settings->Plugins` och installera Nodejs-pluginen (kan redan vara installerad).  
 
 ### Skapa Run Configuration för Node.js
@@ -14,11 +14,15 @@ Working directory: `webcert/web`.
 Javascript file: `node_modules\protractor\lib\cli.js`.  
 Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js`.
 
-## Köra testerna
-1. Ställ dig i `webcert/test`.
-2. Kör `grunt` i terminal eller starta din Run Configuration i IDEA.
+# Köra testerna
+Testerna körs med node/grunt. Testerna körs endast i firefox för närvarande. Chrome eller IE ej testat än.
 
-Testerna körs i firefox för närvarande. Chrome ej testat än.
+## Köra från commandline
+1. Ställ dig i `webcert/test`.
+2. Kör `grunt`
+
+## Köra testerna i IDEA
+1. Starta din Run Configuration i IDEA.  
 
 ## Skapa tester
 E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägget finns här spec-filer där man skapar testspecifikationer för att beskriva testerna.
