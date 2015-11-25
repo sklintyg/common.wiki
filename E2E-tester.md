@@ -14,7 +14,7 @@ Working directory: `webcert/web`.
 Javascript file: `node_modules\protractor\lib\cli.js`.  
 Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js`.
 
-# Köra testerna
+# Köra och debugga
 Testerna körs med node/grunt. Testerna körs endast i firefox för närvarande. Chrome eller IE ej testat än.
 
 ## Köra från commandline
