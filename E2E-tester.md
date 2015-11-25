@@ -28,7 +28,7 @@ Starta din Run Configuration i IDEA. Starta som Debug för att debugga.
 E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägget finns här spec-filer där man skapar testspecifikationer för att beskriva testerna.
 
 Applikationens page-representationer ligger i:
-`webcert\test`
+`webcert\test\intygpages`  
 `webcert\web\src\main\webapp\**` (tillsammans med motsvarande template (html)
 
 ## Debugging cli
