@@ -45,8 +45,9 @@ https://angular.github.io/protractor/#/api
 Angular protractor FAQ  
 https://angular.github.io/protractor/#/faq
 
-Protractor page objects and suites  
+Protractor page objects and suites and running single specs  
 https://angular.github.io/protractor/#/page-objects  
+http://sofd.developer-works.com/article/19402537/How+to+run+particular+protractor+test+case+from+command+prompt  
 
 Protractor testing  
 http://www.ng-newsletter.com/posts/practical-protractor.html  
