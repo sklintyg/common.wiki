@@ -58,18 +58,20 @@ Bygget körs enligt följande:
 5. **Bygg koden enligt följande**
 	
 	```
-	mvn initialize checkstyle:checkstyle install -U
+	mvn checkstyle:check install -U
 	```
+6. **Deploy till test**
+        Om det är Intygstjänsten, Webcert, Privatläkarportalen, eller Mina intyg som byggdes så deployas den producerade war-filen till testmiljöerna hos NMT. Detta sker via
+        ```
+        ansible-playbook -i hosts_test deploy.yml
+        ```
+7. **Kör FitNesse-testerna**
 
-	Anledningen till att vi kör initialize här är att vi packar upp konfigurationsfiler i initialize-steget som används av Checkstyle.
+	Fitnesse testas mot de nydeployade testmiljöerna hos NMT.
 
-6. **Kör FitNesse-testerna**
-
-	TODO: Uppdatera detta när FitNesse-testerna fungerar.
-
-6. **Om bygget lyckades**
-	* Publicera de byggda artifakterna till [SNAPSHOT-repot](http://repository-callistasoftware.forge.cloudbees.com/snapshot/)
+8. **Om bygget lyckades**
+	* Publicera de byggda artifakterna till [SNAPSHOT-repot](https://build-inera.nordicmedtest.se/nexus/content/repositories/nightly/)
 	* Bygg om andra projekt som är beroende av det aktuella projektet
 
-7. **Om bygget misslyckades**
-	* Skicka mail till utvecklarna
+9. **Om bygget misslyckades**
+	* Skicka mail till alla utvecklarna
