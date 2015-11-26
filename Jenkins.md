@@ -8,7 +8,7 @@ För att bygga alla projekt använder vi Jenkins. Genom att använda ett automat
 
 * **Nightly**
 	
-	Nightly-bygget körs varje natt och syftet är att köra FitNesse-tester och analysera kodkvalitet i form av Checkstyle och Sonar. Dessutom används bygget för att verifera att riktiga byggen fungerar. Det nattliga bygget körs på samma sätt som test-bygget med den skillnaden att den publicerar byggena som alpha-releaser och publiceras till snapshot-repositoryt. Dessa releaser publiceras bara om bygget går bra och kan därför hämtas av dem som vill ha tillgång till det senaste som i någon mån kan anses vara "stabilt".
+	Nightly-bygget körs varje natt och syftet är att köra FitNesse-tester och analysera kodkvalitet i form av Checkstyle och Sonar. Dessutom används bygget för att verifera att riktiga byggen fungerar. Det nattliga bygget körs på samma sätt som test-bygget med den skillnaden att den publicerar byggena som alpha-releaser och publiceras till ett nightly-repository. Dessa releaser publiceras bara om bygget går bra och kan därför hämtas av dem som vill ha tillgång till det senaste som i någon mån kan anses vara "stabilt".
 	
 	[Mer detaljer…](Nightly)
 
