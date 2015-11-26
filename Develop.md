@@ -10,8 +10,8 @@ Bygget triggas av en webhook från GitHub som säger att kod har pushats och dä
 	```
 	
 3. **Om bygget lyckades**
-	* Publicera de byggda artifakterna till [SNAPSHOT-repot](http://repository-callistasoftware.forge.cloudbees.com/snapshot/)
+	* Publicera de byggda artifakterna till [SNAPSHOT-repot](https://build-inera.nordicmedtest.se/nexus/content/repositories/snapshots/)
 	* Bygg om andra projekt som är beroende av det aktuella projektet
 
 4. **Om bygget misslyckades**
-	* Skicka mail till utvecklarna
+	* Skicka mail till de utvecklarna som publicerat ändringar i det git repository sedan senaste lyckade körningen
