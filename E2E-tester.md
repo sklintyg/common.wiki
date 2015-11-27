@@ -26,6 +26,7 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
 ## Testa mot andra webbläsare än default
+Ändrade `browserName` i `webcert/test/dev/protractor.conf.js`.
 Chrome fungerar med chromedriver (krävs den ens?).  
 
 IE mot VM: http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/
