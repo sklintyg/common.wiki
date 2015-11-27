@@ -16,7 +16,7 @@ Javascript file: `node_modules\protractor\lib\cli.js`.
 Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js`.
 
 # Köra och debugga
-Testerna körs med node/grunt. Testerna körs endast i firefox för närvarande. Chrome eller IE ej testat än.
+Testerna körs med node/grunt. Testerna körs i firefox som default.
 
 ## Köra från commandline
 1. Ställ dig i `webcert/test`.
@@ -24,6 +24,14 @@ Testerna körs med node/grunt. Testerna körs endast i firefox för närvarande.
 
 ## Köra testerna i IDEA
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
+
+## Testa mot andra webbläsare än default
+Chrome fungerar med chromedriver (krävs den ens?).  
+
+IE mot VM: http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/
+
+IE på Windows: https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver
+Läs främst sektionen Required config.
 
 ## Skapa tester
 E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägget finns här spec-filer där man skapar testspecifikationer för att beskriva testerna.
