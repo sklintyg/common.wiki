@@ -30,7 +30,7 @@ Chrome fungerar med chromedriver (krävs den ens?).
 
 IE mot VM: http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/
 
-IE på Windows: https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver
+IE på Windows: https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver  
 Läs främst sektionen Required config.
 
 ## Skapa tester
