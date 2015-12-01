@@ -37,8 +37,10 @@ http://phantomjs.org/
 https://code.google.com/p/selenium/wiki/ChromeDriver  
 
 ### IE på Windows
-https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver (Läs främst sektionen Required config.)  
-https://code.google.com/p/selenium/wiki/InternetExplorerDriver (**Notera** att 32bit fungerar bättre än 64bit för tillfället. Den senare är jätteseg på att fylla i text.)
+https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver  
+(Läs främst sektionen Required config.)  
+https://code.google.com/p/selenium/wiki/InternetExplorerDriver  
+(**Notera** att 32bit fungerar bättre än 64bit för tillfället. Den senare är jätteseg på att fylla i text.)
 
 ### IE mot VM
 http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/
