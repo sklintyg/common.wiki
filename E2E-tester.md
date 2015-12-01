@@ -28,11 +28,12 @@ Starta din Run Configuration i IDEA. Starta som Debug för att debugga.
 ## Köra flera instanser parallellt på olika filer
 
 Ändra i `webcert/test/dev/protractor.conf.js`:  
-        shardTestFiles: false, // set to true to divide tests among instances  
-        maxInstances: 1 // change to >1 for parallell instances
+shardTestFiles: false, // set to true to divide tests among instances  
+maxInstances: 1 // change to >1 for parallell instances  
+
 till (tex):  
-        shardTestFiles: true, // set to true to divide tests among instances  
-        maxInstances: 2 // change to >1 for parallell instances
+shardTestFiles: true, // set to true to divide tests among instances  
+maxInstances: 2 // change to >1 for parallell instances
 
 ## Kör en specifik suite
 För närvarande har vi följande suites: app, testdata (se `webcert\test\dev\protractor.conf.js` 'suites').  
