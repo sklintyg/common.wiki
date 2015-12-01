@@ -25,6 +25,12 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 ## Köra testerna i IDEA
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
+## Kör en specifik suite
+För närvarande har vi följande suites: app, testdata (se `webcert\test\dev\protractor.conf.js` 'suites').  
+
+Kör en suite genom att köra node via protractor direkt. Tex:
+`\webcert\test\dev>node ..\node_modules\protractor\bin\protractor protractor.conf.js --suite app`
+
 ## Testa mot andra webbläsare än Firefox (default)
 Ändra `browserName` i `webcert/test/dev/protractor.conf.js`. Relevanta värden finns utkommenterade.
 
