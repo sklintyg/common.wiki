@@ -26,13 +26,23 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
 ## Testa mot andra webbläsare än default
-Ändrade `browserName` i `webcert/test/dev/protractor.conf.js`.
-Chrome fungerar med chromedriver (krävs den ens?).  
+Ändra `browserName` i `webcert/test/dev/protractor.conf.js`. Relevanta värden finns utkommenterade.
 
-IE mot VM: http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/
+För andra webbläsare än Firefox behöver du antagligen hämta respektive driver. Selenium säger till och länkar till var den laddas ner om den saknas när man startar testet. Vill man vara lite förebyggande så kan följande länkar användas:
 
-IE på Windows: https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver  
+### PhantomJS
+http://phantomjs.org/  
+
+### Chrome
+https://code.google.com/p/selenium/wiki/ChromeDriver  
+
+### IE på Windows
+https://code.google.com/p/selenium/wiki/InternetExplorerDriver (**Notera** att 32bit fungerar bättre än 64bit för tillfället. Den senare är jätteseg på att fylla i text.  
+https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver  
 Läs främst sektionen Required config.
+
+### IE mot VM
+http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/
 
 ## Skapa tester
 E2E-testerna ligger i `webcert/test/dev/spec`. Likt fitnesse/geb/groovy-upplägget finns här spec-filer där man skapar testspecifikationer för att beskriva testerna.
