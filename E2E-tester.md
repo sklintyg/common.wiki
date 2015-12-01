@@ -61,6 +61,9 @@ Starta din Run Configuration i Debug-läge och använd breakpoints etc som vanli
 
 # Lästips Angular/Protractor-testing
 
+Cheat sheet för att skriva tester  
+http://webslainte.blogspot.se/2014/01/angular-js-protractor-e2e-cheatsheet.html
+
 Angular protractor API Overview  
 https://angular.github.io/protractor/#/api-overview  
 
