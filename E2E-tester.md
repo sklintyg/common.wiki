@@ -25,7 +25,7 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 ## Köra testerna i IDEA
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
-## Testa mot andra webbläsare än default
+## Testa mot andra webbläsare än Firefox (default)
 Ändra `browserName` i `webcert/test/dev/protractor.conf.js`. Relevanta värden finns utkommenterade.
 
 För andra webbläsare än Firefox behöver du antagligen hämta respektive driver. Selenium säger till och länkar till var den laddas ner om den saknas när man startar testet. Vill man vara lite förebyggande så kan följande länkar användas:
