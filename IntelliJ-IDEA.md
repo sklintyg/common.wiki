@@ -195,7 +195,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
 * Kryssa i **Enable**
 * Kryssa i **Use config files**
-	* Lägg till en custom configuration file och välj `common-pom/build-tools/src/main/resources/jshint/.jshintrc`
+	* Lägg till en custom configuration file och välj `common/build-tools/src/main/resources/jshint/.jshintrc`
 
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
