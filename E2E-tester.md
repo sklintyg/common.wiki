@@ -11,9 +11,9 @@ E2E-tester via Grunt och Protractor.
 
 ### Skapa Run Configuration för Node.js
 Node interpreter: `node` (sökväg till lokal 4.2.x node(.exe)).  
-Working directory: `webcert/web`.  
+Working directory: `webcert/test`.  
 Javascript file: `node_modules\protractor\lib\cli.js`.  
-Application parameters: `<webcert>/web/src/test/resources/protractor.ide.conf.js`.
+Application parameters: `<webcert>/test/dev/protractor.conf.js`.
 
 # Köra och debugga
 Testerna körs med node/grunt. Testerna körs i firefox som default.
