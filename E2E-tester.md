@@ -38,9 +38,9 @@ maxInstances: 2 // change to >1 for parallell instances
 ## Kör en specifik suite
 För närvarande har vi följande suites (se även `webcert\test\dev\protractor.conf.js` 'suites'):  
 
-**app**: kör själva e2e-testerna på webcert.
-**testdata**: pushar in ett utkast och ett intyg på tolvan i databasen via rest.
-**clean**: städar bort alla intyg och utkast via testabilityapierna.
+**app**: kör själva e2e-testerna på webcert.  
+**testdata**: pushar in ett utkast och ett intyg på tolvan i databasen via rest.  
+**clean**: städar bort alla intyg och utkast via testabilityapierna.  
 
 ###Kör med grunt
 `grunt --suite app`
