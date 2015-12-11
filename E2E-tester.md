@@ -36,12 +36,16 @@ shardTestFiles: true, // set to true to divide tests among instances
 maxInstances: 2 // change to >1 for parallell instances
 
 ## Kör en specifik suite
-För närvarande har vi följande suites: **app, testdata** (se `webcert\test\dev\protractor.conf.js` 'suites').  
+För närvarande har vi följande suites (se även `webcert\test\dev\protractor.conf.js` 'suites'):  
 
-Kör med grunt  
+**app**: kör själva e2e-testerna på webcert.
+**testdata**: pushar in ett utkast och ett intyg på tolvan i databasen via rest.
+**clean**: städar bort alla intyg och utkast via testabilityapierna.
+
+###Kör med grunt
 `grunt --suite app`
 
-Kör en suite genom att köra node via protractor direkt. Tex:  
+###Kör en suite genom att köra node via protractor direkt. Tex:  
 `\webcert\test\dev>node ..\node_modules\protractor\bin\protractor protractor.conf.js --suite app`
 
 ## Testa mot andra webbläsare än Firefox (default)
