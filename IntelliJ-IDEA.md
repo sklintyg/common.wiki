@@ -218,6 +218,34 @@ För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättr
 * Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
 	* Välj **Inera** under **Scheme**
 
+## Licens-header
+Licens-header kommer att kontrolleras av checkstyle. För att få hjälp av IntelliJ att automatiskt lägga till rätt header kan du göra följande:
+
+* Öppna prefernces.
+* Se till att plugin “Copyright” är aktivt.
+* Under “Editor > Copyright > Copyright Profiles”: Lägg till en profil med följande innehåll:
+```
+Copyright (C) $today.year Inera AB (http://www.inera.se)
+
+This file is part of sklintyg (https://github.com/sklintyg).
+
+sklintyg is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+sklintyg is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+```
+* Under “Editor > Copyright > Formatting > HTML”: Välj “No copyright"
+* Under “Editor > Copyright”: Välj den nya profilen som “Default project copyright”.
+* Apply
+
 ## File Encodings
 ### Generellt
 * Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **IDE Encoding**
