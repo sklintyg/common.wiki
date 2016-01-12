@@ -18,6 +18,12 @@ Man kan låta IntelliJ söka rekursivt men eftersom den hittar fler pom:ar än d
 
 När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför verktygsfönstret **Maven Projects** och klicka på **Generate Sources and Update Folders For All Projects**
 
+# Auto Value
+Några projekt (idag projektet sjukersattning under intygstyper) använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
+* Gå till Preferences > Build, Execution, Deployment > Compiler > Annotation Processors
+* Kryssa i Enable "annotation processors" och "Obtain processors from project classpath"
+* När projektet byggs nästa gång kommer IDEA att skapa en katalog som heter "generated" i projektets rot. Högerklicka på denna katalog och välj "Mark Directory As" > "Generated Sources Root"
+
 # Run/Debug webapplikationer
 Ett alternativ till tillvägagångssättet nedan där man kör applikationerna i en separat installerad jetty-distribution, är att köra och debugga direkt i IDEA via samma maven jetty-plugin som man använder för att starta upp vid prompten. För att debugga t ex webcert direkt i IDEA utan separat jetty:
 
