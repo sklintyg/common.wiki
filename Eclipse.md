@@ -24,6 +24,11 @@ Importera alla projekt enligt följande:
 * Ange din lokala sökväg till projekten som **Root Directory** som Eclipse ska leta i.
 * Se till att alla projekt är ikryssade och välj **Finish**.
 
+## Auto Value
+Några projekt (idag projektet sjukersattning under intygstyper) använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att Eclipse ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
+* Högerklicka på projektet och välj "Properties"
+* Välj "Java Compiler" och kryssa i "Annotation Processing"
+
 ## Konfigurera Jetty
 
 **TODO**: Ersätt denna gamla information med en som fungerar idag.
