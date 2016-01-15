@@ -26,6 +26,11 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 ## Köra testerna i IDEA
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
+## Kör en specifik suite eller test temporärt
+Fokusera: Kör testblock solo med ett 'f' före 'describe' eller 'it' block. Block benämnda 'fdescribe' och 'fit' blir de enda som körs tills namnen ändras tillbaka.  
+  
+Exkludera: Exkludera block med ett 'x' före 'describe' och 'it' block. Block benämnda 'xdescribe' eller 'xit' körs inte.
+
 ## Kör en specifik suite
 För närvarande har vi följande suites (se även `webcert\test\dev\protractor.conf.js` 'suites'):  
 
