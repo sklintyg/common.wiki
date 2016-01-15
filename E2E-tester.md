@@ -34,7 +34,7 @@ För närvarande har vi följande suites (se även `webcert\test\dev\protractor.
 **clean**: städar bort alla intyg och utkast via testabilityapierna.  
 
 ###Kör med grunt
-`grunt --suite **app**`
+`grunt --suite app`
 
 ###Kör en suite genom att köra node via protractor direkt. Tex:  
 `\webcert\test\dev>node ..\node_modules\protractor\bin\protractor protractor.conf.js --suite app`
