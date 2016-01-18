@@ -57,7 +57,7 @@ Ladda ner och lägg in följande filer i `$JETTY_HOME/lib/ext` i alla tre Jetty-
 * <http://repo1.maven.org/maven2/org/fusesource/hawtbuf/hawtbuf/1.9/hawtbuf-1.9.jar>
 * <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.jar>
 * <https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.24/mysql-connector-java-5.1.24.jar>
-* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.8.0/activemq-broker-5.9.1.jar>
+* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.9.1/activemq-broker-5.9.1.jar>
 * <https://repo1.maven.org/maven2/com/h2database/h2/1.3.174/h2-1.3.174.jar>
 
 Lägg slutligen till alla dessa installationer till IntelliJ genom att gå till  **Intellij IDEA** ▸ **Preferences** ▸ **Build, Execution, Deployment** ▸ **Application Servers** och lägga till en ny **Jetty Server** för alla tre Jetty-installationerna. Ge dem lämpliga namn.
@@ -84,7 +84,7 @@ Ladda ner och lägg in följande filer i `$JETTY_HOME/lib/ext` i alla tre Jetty-
 * <http://repo1.maven.org/maven2/org/fusesource/hawtbuf/hawtbuf/1.9/hawtbuf-1.9.jar>
 * <http://repo1.maven.org/maven2/org/apache/geronimo/specs/geronimo-j2ee-management_1.1_spec/1.0.1/geronimo-j2ee-management_1.1_spec-1.0.1.jar>
 * <https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.24/mysql-connector-java-5.1.24.jar>
-* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.8.0/activemq-broker-5.9.1.jar>
+* <https://repo1.maven.org/maven2/org/apache/activemq/activemq-broker/5.9.1/activemq-broker-5.9.1.jar>
 * <https://repo1.maven.org/maven2/com/h2database/h2/1.3.174/h2-1.3.174.jar>
 
 Lägg slutligen till alla dessa installationer till IntelliJ genom att gå till  **Intellij IDEA** ▸ **Preferences** ▸ **Build, Execution, Deployment** ▸ **Application Servers** och lägga till en ny **Jetty Server** för alla tre Jetty-installationerna. Ge dem lämpliga namn.
