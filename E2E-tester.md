@@ -2,7 +2,7 @@
 E2E-tester via Grunt och Protractor.
 
 # Installation
-1. Installera [node och npm](https://nodejs.org/en/) om du inte har en node på commandline redan. Det går att använda projektets nodeinstallationer om man bara tänker använda commandline med protractor (debugging i IDEA kräver 4.2.1 eller senare).
+1. Installera [node och npm](https://nodejs.org/en/) om du inte har en node på commandline redan. (4.2.1 eller senare).
 2. Gå till `webcert/test` och kör `npm install` i din terminal.
 3. Följ instruktionen i `webcert/test/README.md` för att länka in testverktygen. (den kommer klaga på webcert-testtools annars).
 
