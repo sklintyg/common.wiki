@@ -21,7 +21,7 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 
 ## Köra från commandline
 1. Ställ dig i `webcert/test`.
-2. Kör `grunt`
+2. Kör `grunt`. Om det inte fungerar. Se till att `node_modules\grunt-cli\bin` finns i PATH.
 
 ## Köra testerna i IDEA
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
