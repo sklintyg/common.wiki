@@ -203,6 +203,12 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Kryssa i **Use config files**
 	* Lägg till en custom configuration file och välj `common/build-tools/src/main/resources/jshint/.jshintrc`
 
+### Grunt reverse-proxy
+För att se html, js och css/scss ändringar live installera Grunt globalt. 
+1. Följ stegen här: *https://www.jetbrains.com/idea/help/grunt-tool-window.html#d214015e127
+2. Sedan dessa steg: *https://www.jetbrains.com/idea/help/using-grunt-task-runner.html
+
+
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
 
