@@ -82,11 +82,11 @@ $ node_modules/grunt-cli/bin/grunt csslint
 
 ### Grunt reverse proxy
 I /Webcert/web kör fäljande kommando:  
-node/node (mac)  
-node/node.exe (pc)  
+MAC: node/node node_modules/grunt-cli/bin/grunt server   
+PC: node\node.exe node_modules\grunt-cli\bin\grunt server  
 
 ####Sedan  
-node\node.exe node_modules\grunt-cli\bin\grunt server(PC)  
+  
 node/node node_modules/grunt-cli/bin/grunt server(Mac)
 
 
