@@ -79,6 +79,17 @@ T.ex. i `common/web`
 $ node_modules/grunt-cli/bin/grunt csslint
 ```
 
+
+### Grunt reverse proxy
+I /Webcert/web kör fäljande kommando:  
+node/node (mac)  
+node/node.exe (pc)  
+
+####Sedan  
+node\node.exe node_modules\grunt-cli\bin\grunt server(PC)  
+node/node node_modules/grunt-cli/bin/grunt server(Mac)
+
+
 ## Kodformatering
 För Java och JavaScript gäller i stora drag samma som Suns.
 
