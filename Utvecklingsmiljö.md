@@ -84,7 +84,10 @@ $ node_modules/grunt-cli/bin/grunt csslint
 Intallera node.js om du inte har det. Behövs för npm. *https://nodejs.org/en/  
 Installera grunt command line tools globalt.  
 Mer om Grunt: *http://gruntjs.com/getting-started  
-    npm install -g grunt-cli
+
+```
+$ npm install -g grunt-cli
+````
 
 I /Webcert/web kör följande kommando:  
 MAC: node/node node_modules/grunt-cli/bin/grunt server   
