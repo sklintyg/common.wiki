@@ -81,7 +81,10 @@ $ node_modules/grunt-cli/bin/grunt csslint
 
 
 ### Grunt reverse proxy
-I /Webcert/web kör fäljande kommando:  
+optional: installera node globalt
+installera grunt globalt: npm install grunt -g
+
+I /Webcert/web kör följande kommando:  
 MAC: node/node node_modules/grunt-cli/bin/grunt server   
 PC: node\node.exe node_modules\grunt-cli\bin\grunt server  
 
