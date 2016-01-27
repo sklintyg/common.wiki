@@ -85,11 +85,6 @@ I /Webcert/web kör fäljande kommando:
 MAC: node/node node_modules/grunt-cli/bin/grunt server   
 PC: node\node.exe node_modules\grunt-cli\bin\grunt server  
 
-####Sedan  
-  
-node/node node_modules/grunt-cli/bin/grunt server(Mac)
-
-
 ## Kodformatering
 För Java och JavaScript gäller i stora drag samma som Suns.
 
