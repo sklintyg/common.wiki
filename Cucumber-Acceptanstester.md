@@ -35,8 +35,9 @@ Det är möjligt att köra testerna mot verifieringsmiljön men för att få åt
  grunt acc:ssh-tunnel
 ```
 
-Tänk på
-1. Vissa tester kräver databas-anslutning mot mysql.sm hos NMT. 
+Tänk på:
+
+1. Vissa tester kräver databas-anslutning mot mysql.sm hos NMT
 1. Statusuppdateringar måste vara TAK:ade att skickas till NMT eftersom det är där stubben ligger.
 
 
