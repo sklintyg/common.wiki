@@ -5,7 +5,7 @@ Utöver lämplig IDE (utvecklarna har hittills främst valt IntelliJ IDEA eller 
 
 * Git – <http://www.git-scm.com/downloads>
 * Java SE 8 – <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
-* Apache Maven 3.2.2 – <http://maven.apache.org/download.cgi>
+* Apache Maven 3.2.5 – <http://maven.apache.org/download.cgi>
 
 ### Git
 Projekten använder [Gitflow](http://nvie.com/posts/a-successful-git-branching-model) som sin versionshanteringsstrategi. Mer information om hur Gitflow används i projektet för att skapa releaser hittar du [här](Bygga-release). För att underlätta arbetet bör man installera en extension till Git kallad [Gitflow](https://github.com/nvie/gitflow). I dokumentationen för att skapa releaser används den.
