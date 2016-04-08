@@ -75,10 +75,10 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 ### Checkstyletips
 
 * Gå till **Project** ▸ **Properties** ▸ **Java Editor** ▸ **Save Actions**
-	* Kryssa i "Enable Project Specific Settings"
+	* Kryssa i **Enable Project Specific Settings**
 	* Kryssa i **Additional Actions** och klicka på dess Configure-knapp.
-	* Under fliken "Code Organizing" kryssa i **Remove trailing spaces**.
-        * Gå in under de andra flikarna och klicka ur sånt du inte vill ska hända automagiskt vid save.
+	* Under fliken **Code Organizing** kryssa i **Remove trailing spaces**.
+	* Gå in under de andra flikarna och klicka ur sånt du inte vill ska hända automatiskt vid save.
 
 ### JSHint
 
