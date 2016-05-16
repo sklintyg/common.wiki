@@ -13,7 +13,7 @@ E2E-tester via Grunt och Protractor.
 ### Skapa Run Configuration för Node.js
 Node interpreter: `node` (sökväg till lokal 4.2.x node(.exe)).  
 Working directory: `webcert/test`.  
-Javascript file: `node_modules\protractor\lib\cli.js`.  
+Javascript file: `node_modules\protractor\built\cli.js`.  
 Application parameters: `<webcert>/test/dev/protractor.conf.js`.
 
 # Köra och debugga
@@ -27,9 +27,9 @@ Testerna körs med node/grunt. Testerna körs i firefox som default.
 Starta din Run Configuration i IDEA. Starta som Debug för att debugga.  
 
 ## Kör en specifik suite eller test temporärt
-Fokusera: Kör testblock solo med ett 'f' före 'describe' eller 'it' block. Block benämnda 'fdescribe' och 'fit' blir de enda som körs tills namnen ändras tillbaka.  
+Fokusera: Kör testblock solo med ett **'f' före 'describe'** eller **'it'** block. Block benämnda 'fdescribe' och 'fit' blir de enda som körs tills namnen ändras tillbaka.  
   
-Exkludera: Exkludera block med ett 'x' före 'describe' och 'it' block. Block benämnda 'xdescribe' eller 'xit' körs inte.
+Exkludera: Exkludera block med ett **'x' före 'describe' och 'it' block**. Block benämnda 'xdescribe' eller 'xit' körs inte.
 
 ## Kör en specifik suite
 För närvarande har vi följande suites (se även `webcert\test\dev\protractor.conf.js` 'suites'):  
