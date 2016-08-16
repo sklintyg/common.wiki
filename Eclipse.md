@@ -100,7 +100,7 @@ Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
 
 * Under **Eclipse** ▸ **Preferences**
 	* Gå in under **Java** ▸ **Code Style** ▸ **Formatter**
-		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseFormatterJava.xml` (där `<tools-path>` är din lokala sökväg till tools-projektet).
+		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/ineraJavaCodeStyle.xml` (där `<tools-path>` är din lokala sökväg till tools-projektet).
 	* Gå in under **Java** ▸ **Code Style** ▸ **Clean Up**
 		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseCleanUpJava` (där `<tools-path>` är din lokala sökväg till tools-projektet).
 	* Gå in under **JavaScript** ▸ **Code Style** ▸ **Formatter**
