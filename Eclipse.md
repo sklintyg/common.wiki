@@ -104,7 +104,7 @@ Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
 	* Gå in under **Java** ▸ **Code Style** ▸ **Clean Up**
 		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseCleanUpJava` (där `<tools-path>` är din lokala sökväg till tools-projektet).
 	* Gå in under **JavaScript** ▸ **Code Style** ▸ **Formatter**
-		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/eclipseFormatterJavaScript.xml` (där `<tools-path>` är din lokala sökväg till tools-projektet).
+		* Klicka **Import....** och välj `<tools-path>/build/dev-environment/formatters/ineraEclipseFrontendCodeStyle.xml` (där `<tools-path>` är din lokala sökväg till tools-projektet).
 
 		Formatteraren för JavaScript är inte så bra som man skulle kunna önska. Bland annat respekterar den inte radbrytningar på samma sätt som formatteraren för Java gör så använd den med försiktighet.
 		
