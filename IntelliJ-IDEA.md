@@ -7,7 +7,6 @@ För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp 
 När Webcert är på plats så lägger man till övriga projekt genom att välja **File | New | Module from Existing Sources.** Därefter pekar man ut parent-pom:en för respektive projekt, ett i taget, och trycka sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
 
 * common
-* common-pom 
 * intygstjanst
 * intygstyper
 * minaintyg
