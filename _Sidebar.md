@@ -2,6 +2,7 @@
 * [Bygga på Jenkins](Bygga-Jenkins)
     * [Deployment](Deployment)
 * Test
+    * [RestAssured](RestAssured)
     * [E2E-tester](E2E-tester)
     * [Cucumber Acceptanstest](Cucumber Acceptanstester)
     * [Fitnesse Acceptanstest](Acceptans-tester)
