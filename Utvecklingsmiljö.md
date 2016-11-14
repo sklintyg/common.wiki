@@ -5,10 +5,9 @@ Utöver lämplig IDE (utvecklarna har hittills främst valt IntelliJ IDEA eller 
 
 * Git – <http://www.git-scm.com/downloads>
 * Java SE 8 – <http://www.oracle.com/technetwork/java/javase/downloads/index.html>
-* Apache Maven 3.2.5 – <http://maven.apache.org/download.cgi>
 
 ### Git
-Projekten använder [Gitflow](http://nvie.com/posts/a-successful-git-branching-model) som sin versionshanteringsstrategi. Mer information om hur Gitflow används i projektet för att skapa releaser hittar du [här](Bygga-release). För att underlätta arbetet bör man installera en extension till Git kallad [Gitflow](https://github.com/nvie/gitflow). I dokumentationen för att skapa releaser används den.
+Projekten använder [Gitflow](http://nvie.com/posts/a-successful-git-branching-model) som sin versionshanteringsstrategi. Mer information om hur Gitflow används i projektet hittar du [här](Bygga-Jenkins).
 
 För att undvika "merge bubbles" och för att få en linjär git history används med fördel `git pull --rebase`. Detta kan självklart konfigureras så man slipper skriva `--rebase` hela tiden. Kör `git config --global branch.autosetuprebase always`. Man kan även hoppa över `--global` och lägga konfigurationen per Git repository om det passar bättre. Om du redan har ett eller flera repositories utcheckade måste alla branches (och master) i dessa manuellt sättas att använda `--rebase`. Kör `git config branch.<branch-name>.rebase true` för varje master och branch.
 
@@ -29,17 +28,9 @@ Alla textfiler ska sparas som UTF-8 och miljöer skall köra med UTF-8 vilket in
 JAVA_TOOL_OPTIONS=-Dfile.encoding="UTF-8"
 ```
 
-### Maven
-Maven behöver mer minne än vad som är konfigurerat som default. Detta gör man genom att sätta följande miljövariabel:
-```
-MAVEN_OPTS=-Xms256m -Xmx1024m
-```
-Observera att vi inte anger PermGen längre då dessa inte nyttjas i Java 8.
-
 ## Hämta och bygg alla projekt
 Alla projekt kan hämtas och byggas för sig själva enligt instruktionerna i respektive projekt. Om man kommer att jobba med alla projekt så kan man köra följande kommandon för att hämta hem och bygga samtliga projekt:
 ```
-$ git clone https://github.com/sklintyg/common-pom.git
 $ git clone https://github.com/sklintyg/common.git
 $ git clone https://github.com/sklintyg/tools.git
 $ git clone https://github.com/sklintyg/schemas.git
@@ -52,16 +43,32 @@ $ cd tools/build
 $ ./buildAll.sh
 ```
 
+## Starta applikation lokalt
+
+För att starta lokal instans av projektets applikationer används `./gradlew appRun`. `dev` används som standard som Spring-profil och då startas en lokal H2-databas. Notera: gäller inte Mina intyg som inte har en databas.
+
+Vill man istället använda en lokal instans av MySQL får man korrigera konfigurationen av `-Dspring.profiles.active` i `web/build.gradle` till `local`.
+
+## Hjälpscripts
+
+I projektet `tools` finns en mapp `buildTools` med användbara skript. Dessa skript förutsätter att man har klonat projekten enligt ovan.
+
+* `branchAll.sh` - Listar vilken branch som är utcheckad
+* `buildAll.sh` - Bygger hela byggkedjan med `clean`.
+* `buildAllSkipTestsNoClean.sh` - Bygger hela byggkedjan utan test, `clean` och checkstyle.
+* `buildAllWithTestsNoClean.sh` - Bygger hela byggkedjan med test men utan `clean` och checkstyle.
+* `checkStatusAll.sh` - Kör `git status` på alla projekt.
+* `pullRebaseAll.sh` - Kör `pull --rebase origin` på alla projekt för att säkerställa man har det senaste.
+* `switchBranchAll.sh` - Byter alla projekt till specificerad branch.
+
 ## Kvalitetsverktyg
 
 ### Checkstyle
-Konfiguration för Checkstyle finns incheckad under `common/build-tools/src/main/resources/checkstyle`. Checkstyle körs som en del av det nattliga byggena. I stora drag använder vi default-konfigurationen men vi har gjort följande ändringar:
+Konfiguration för Checkstyle finns incheckad under `common/build-tools/src/main/resources/checkstyle`. Checkstyle körs som en del av Jenkins-byggena.
 
-| Regel | Åtgärd |
-| :--- | :----- |
-| AvoidInlineConditionals | Borttagen |
-| Translation | Borttagen |
-| RedundantThrows	| allowUnchecked=true |
+### License
+Byggfilerna är uppsatta så att det alltid körs `licenseMain` och `licenseTest` som kollar att alla Java-filer har rätt licens header. Som utvecklare kan man köra `./gradlew licenseFormat` för att uppdatera och lägga till licens header. Licensfilen finns incheckad under `common/build-tools/src/main/resources/license`.
+
 
 ### JSHint
 I de flesta av webb-projekten kan man använda JSHint för att verifera JavaScript-kod. Konfiguration för JSHint finns incheckad under `common/build-tools/src/main/resources/jshint`. JSHint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. JSHint körs enklast genom Grunt som laddas ner när man kör Maven bygget.

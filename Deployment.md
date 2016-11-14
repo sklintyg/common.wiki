@@ -66,4 +66,4 @@ Foldrarna _group_vars_ och _host_vars_ definierar ytterligare egenskaper för de
 
 >**NOTE:**  
 >Till demo-miljön _(hosts_demo)_ behövs en manuell deployment enligt ovan göras.  
->Till test-miljön _(hosts_test)_ gör de nattliga byggena automatisk deployment av det senaste som finns på `develop`-branchen.
+>Till test-miljön _(hosts_test)_ gör Jenkins byggena automatisk deployment av det senaste som finns på `develop`-branchen för att köra sina integrationstester mot. Dessa miljöerna tas ner med jämna mellanrum.
