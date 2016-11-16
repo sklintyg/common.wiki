@@ -71,7 +71,7 @@ Byggfilerna är uppsatta så att det alltid körs `licenseMain` och `licenseTest
 
 
 ### JSHint
-I de flesta av webb-projekten kan man använda JSHint för att verifera JavaScript-kod. Konfiguration för JSHint finns incheckad under `common/build-tools/src/main/resources/jshint`. JSHint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. JSHint körs enklast genom Grunt som laddas ner när man kör Maven bygget.
+I de flesta av webb-projekten kan man använda JSHint för att verifera JavaScript-kod. Konfiguration för JSHint finns incheckad under `common/build-tools/src/main/resources/jshint`. JSHint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. JSHint körs enklast genom Grunt som laddas ner när man kör Gradle bygget.
 
 T.ex. i `webcert/web`
 ```
@@ -79,7 +79,7 @@ $ node_modules/grunt-cli/bin/grunt jshint
 ```
 
 ### CSSLint
-I de flesta av webb-projekten kan man använda CSSLint för att verifera CSS-kod. Konfiguration för CSSLint finns incheckad under `common/build-tools/src/main/resources/csslint`. CSSLint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. CSSLint körs enklast genom Grunt som laddas ner när man kör Maven bygget.
+I de flesta av webb-projekten kan man använda CSSLint för att verifera CSS-kod. Konfiguration för CSSLint finns incheckad under `common/build-tools/src/main/resources/csslint`. CSSLint körs tyvärr inte som en del av bygget eftersom vi inte har hittat något sätt att få med rapporten i Jenkins utan istället får man köra det själv i de projekt som har det konfigurerat. CSSLint körs enklast genom Grunt som laddas ner när man kör Gradle bygget.
 
 T.ex. i `common/web`
 ```
