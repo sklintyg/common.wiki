@@ -22,6 +22,24 @@ Några projekt (idag projektet sjukersattning under intygstyper) använder sig a
 * När modulen byggs nästa gång (Vilket kan trigas med "Rebuild module") kommer IDEA att skapa en katalog som heter "generated" i modulens rot. Högerklicka på denna katalog och välj "Mark Directory As" > "Generated Sources Root"
 
 # Run/Debug webapplikationer
+
+## Sätt upp debugging utan att konfigurera Jetty
+
+Ett enkelt sätt att debugga är att direkt ansluta till en körande webbapp med IntelliJ, utan att göra några Jettyspecifika inställningar, enligt [dessa](https://github.com/akhikhl/gretty/issues/36#issuecomment-49309075) instruktioner. Kort beskrivet, gör följande konfiguration första gången:
+
+1) I IntelliJ, välj "Run"---->"Debug Configurations" 
+
+2) Klicka "+" för att lägga till en ny debugconfig, välj "Remote" från listan som kommer upp. Kolla att porten är korrekt (5005), välj ett lämpligt namn tex "intygwebapp debug", klicka på "ok".
+
+För att debugga en specifik webbapplikation så gör du sedan följande:
+
+1) Starta upp den applikation (WI/MI/IT) du vill debugga från terminalen mha av kommandot
+`$gradle appRunDebug`
+
+2) I IntelliJ, välj menyn "Run"---->"Run..." och välj konfigurationen du gjort ovan (Obs, debugläge ska väljas). Breakpoints, watch/inspect mm ska nu fungera, givet att IntelliJ lyckas hitta källkoden för de saker som körs.
+
+## Enkel Jettysetup för att debugga webbappar individuellt
+
 Ett alternativ till tillvägagångssättet nedan där man kör applikationerna i en separat installerad jetty-distribution, är att köra och debugga direkt i IDEA via samma maven jetty-plugin som man använder för att starta upp vid prompten. För att debugga t ex webcert direkt i IDEA utan separat jetty:
 
 - Fäll ut fliken **Maven Projects** (ligger längst till höger som standard)
