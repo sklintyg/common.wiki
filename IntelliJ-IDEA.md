@@ -1,21 +1,19 @@
-Denna sida beskriver hur man konfigurerar [IntelliJ IDEA v14](https://www.jetbrains.com/idea) för att arbeta med alla projekt. Innan man försöker konfigurera IntelliJ bör man ha gått igenom de allmäna instruktionerna kring att sätta upp [utvecklingsmijön](Utvecklingsmiljö).
+Denna sida beskriver hur man konfigurerar [IntelliJ IDEA](https://www.jetbrains.com/idea) för att arbeta med alla projekt. Innan man försöker konfigurera IntelliJ bör man ha gått igenom de allmäna instruktionerna kring att sätta upp [utvecklingsmijön](Utvecklingsmiljö).
 
 ## Skapa ett projekt
-För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets parent-pom:ar genom att välja **Open…** och peka ut t.ex. `webcert/pom.xml`. Vilket projekt man väljer spelar inte så stor roll utöver att det är där som IntelliJ:s projektfiler kommer att sparas och det avgör även namnet på projektet.
+För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets gradle-filer genom att välja **Open…** och peka ut t.ex. `webcert/build.gradle`. Vilket projekt man väljer spelar inte så stor roll utöver att det är där som IntelliJ:s projektfiler kommer att sparas och det avgör även namnet på projektet.
 
 ### Importera alla övriga projekt
-När Webcert är på plats så lägger man till övriga projekt genom att välja **File | New | Module from Existing Sources.** Därefter pekar man ut parent-pom:en för respektive projekt, ett i taget, och trycka sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
+När Webcert är på plats så lägger man till övriga projekt genom att välja **File | New | Module from Existing Sources.** Därefter pekar man ut gradle-filen för respektive projekt, ett i taget, och trycker sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
 
 * common
 * intygstjanst
 * intygstyper
 * minaintyg
-* schemas
-* tools
+* schemas (optional)
+* tools (optional)
 
-Man kan låta IntelliJ söka rekursivt men eftersom den hittar fler pom:ar än den borde så är det oftast enklare att importera projekten ett och ett.
-
-När alla projekt är projekt är på plats måste man tyvärr göra ett manuellt ingrepp för att få IntelliJ att förstå att vi använder oss av genererad källkod. Välj därför verktygsfönstret **Maven Projects** och klicka på **Generate Sources and Update Folders For All Projects**
+För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artifakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Öppna gradle-verktyget (View -> Tool Window -> Gradle). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "Composite Build Configuration". Bocka därefter i vilka övriga moduler som respektive modul beror på. 'intygstyper' beror på 'common'. 'intygstjanst', 'minaintyg' och 'webcert' beror alla tre på 'common' och 'intygstyper'. När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i gradle-tool-fönstret för att förändringarna ska slå igenom.
 
 # Auto Value
 Några projekt (idag projektet sjukersattning under intygstyper) använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
