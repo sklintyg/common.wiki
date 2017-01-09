@@ -34,7 +34,7 @@ Alla projekt kan hämtas och byggas för sig själva enligt instruktionerna i re
 $ git clone https://github.com/sklintyg/common.git
 $ git clone https://github.com/sklintyg/tools.git
 $ git clone https://github.com/sklintyg/schemas.git
-$ git clone https://github.com/sklintyg/intygstyper.git
+$ git clone https://github.com/sklintyg/infra.git
 $ git clone https://github.com/sklintyg/intygstjanst.git
 $ git clone https://github.com/sklintyg/minaintyg.git
 $ git clone https://github.com/sklintyg/webcert.git
@@ -289,3 +289,38 @@ För HTML, JSP och XML gäller:
 * Inga trailing whitespaces.
 * Nyrad är LF (`\n`).
 * Indentering med spaces (2 st).
+
+
+## Hämta ut och avkryptera konfigurations-repon
+
+```
+    git clone https://github.com/sklintyg/webcert-konfiguration.git
+cd webcert-konfiguration
+git-crypt unlock ~/.ssh/git-crypt4.key
+cd ..
+
+git clone https://github.com/sklintyg/intygstjanst-konfiguration.git
+cd intygstjanst-konfiguration
+git-crypt unlock ~/.ssh/git-crypt4.key
+cd ..
+
+git clone https://github.com/sklintyg/minaintyg-konfiguration.git
+cd minaintyg-konfiguration
+git-crypt unlock ~/.ssh/git-crypt4.key
+cd ..
+
+git clone https://github.com/sklintyg/rehabstod-konfiguration.git
+cd rehabstod-konfiguration
+git-crypt unlock ~/.ssh/git-crypt4.key
+cd ..
+
+git clone https://github.com/sklintyg/statistik-konfiguration.git
+cd statistik-konfiguration
+git-crypt unlock ~/.ssh/git-crypt4.key
+cd ..
+
+git clone https://github.com/sklintyg/privatlakarportal-konfiguration.git
+cd privatlakarportal-konfiguration
+git-crypt unlock ~/.ssh/git-crypt4.key
+cd ..
+```
