@@ -292,7 +292,7 @@ För HTML, JSP och XML gäller:
 
 
 ## Hämta ut och avkryptera konfigurations-repon
-Våra körbara projekt har för test- och demomiljöer git-repon med konfiguration som även kan vara användbar vid en del lokala tester. Vissa filer är krypterade med git-crypt. Kör nedanstående kommandon för att klona och avkryptera. För att det skall fungera rakt av behöver du köra OS X / Linux och lägga erforderlig nyckel i mappen .ssh i din hemkatalog och döpa nyckeln till _gitcryptnyckel.key_
+Våra körbara projekt har för test- och demomiljöer git-repon med konfiguration som även kan vara användbara vid en del lokala tester. Vissa filer är krypterade med git-crypt. Kör nedanstående kommandon för att klona och avkryptera. För att det skall fungera rakt av behöver du köra OS X / Linux, ha git-crypt installerat och på PATH samt lägga erforderlig nyckel i mappen .ssh i din hemkatalog och döpa nyckeln till _gitcryptnyckel.key_
 
 ```
 git clone https://github.com/sklintyg/webcert-konfiguration.git
