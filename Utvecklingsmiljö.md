@@ -292,35 +292,36 @@ För HTML, JSP och XML gäller:
 
 
 ## Hämta ut och avkryptera konfigurations-repon
+Våra körbara projekt har för test- och demomiljöer git-repon med konfiguration som även kan vara användbar vid en del lokala tester. Vissa filer är krypterade med git-crypt. Kör nedanstående kommandon för att klona och avkryptera. För att det skall fungera rakt av behöver du köra OS X / Linux och lägga erforderlig nyckel i mappen .ssh i din hemkatalog och döpa nyckeln till _gitcryptnyckel.key_
 
 ```
-    git clone https://github.com/sklintyg/webcert-konfiguration.git
+git clone https://github.com/sklintyg/webcert-konfiguration.git
 cd webcert-konfiguration
-git-crypt unlock ~/.ssh/git-crypt4.key
+git-crypt unlock ~/.ssh/gitcryptnyckel.key
 cd ..
 
 git clone https://github.com/sklintyg/intygstjanst-konfiguration.git
 cd intygstjanst-konfiguration
-git-crypt unlock ~/.ssh/git-crypt4.key
+git-crypt unlock ~/.ssh/gitcryptnyckel.key
 cd ..
 
 git clone https://github.com/sklintyg/minaintyg-konfiguration.git
 cd minaintyg-konfiguration
-git-crypt unlock ~/.ssh/git-crypt4.key
+git-crypt unlock ~/.ssh/gitcryptnyckel.key
 cd ..
 
 git clone https://github.com/sklintyg/rehabstod-konfiguration.git
 cd rehabstod-konfiguration
-git-crypt unlock ~/.ssh/git-crypt4.key
+git-crypt unlock ~/.ssh/gitcryptnyckel.key
 cd ..
 
 git clone https://github.com/sklintyg/statistik-konfiguration.git
 cd statistik-konfiguration
-git-crypt unlock ~/.ssh/git-crypt4.key
+git-crypt unlock ~/.ssh/gitcryptnyckel.key
 cd ..
 
 git clone https://github.com/sklintyg/privatlakarportal-konfiguration.git
 cd privatlakarportal-konfiguration
-git-crypt unlock ~/.ssh/git-crypt4.key
+git-crypt unlock ~/.ssh/gitcryptnyckel.key
 cd ..
 ```
