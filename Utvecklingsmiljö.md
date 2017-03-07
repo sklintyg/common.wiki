@@ -39,7 +39,7 @@ $ git clone https://github.com/sklintyg/intygstjanst.git
 $ git clone https://github.com/sklintyg/minaintyg.git
 $ git clone https://github.com/sklintyg/webcert.git
 
-$ cd tools/build
+$ cd tools/buildTools
 $ ./buildAll.sh
 ```
 
