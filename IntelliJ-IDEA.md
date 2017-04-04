@@ -250,6 +250,7 @@ För att slippa hålla två separata konfigurationer för kodformatering använd
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Code Style**
         * Kryssa i **Enable formatter markers in comments**
 
+
 För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
 
 * Under **File** ▸ **Import settings…** välj `<tools-path>/buildTools/dev-environment/formatters/ineraIdeaFrontendCodeStyle.jar`
