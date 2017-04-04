@@ -247,6 +247,8 @@ För att slippa hålla två separata konfigurationer för kodformatering använd
 	* Kryssa i Enable `*.java`
 	* Kryssa **ur** Enlable `*.js`
 	* Ange `<tools-path>/buildTools/dev-environment/formatters/ineraJavaCodeStyle.xml` som sökväg till Eclipse Java Formatter config file (där `<tools-path>` är din lokala sökväg till tools-projektet).
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Code Style**
+        * Kryssa i **Enable formatter markers in comments**
 
 För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
 
