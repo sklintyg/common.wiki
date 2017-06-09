@@ -5,9 +5,10 @@ För att starta RestAssured måste en lokal instans av applikationen vara starta
 RestAssured startas via
 
 ```
+# Kör alla RestAssured-tester
 ./gradlew restAssured
 ```
-och då körs alla RestAssured-tester. Vill man inte köra alla tester finns går det att filtrera
+Vill man inte köra alla tester finns går det att filtrera
 
 ```
 # Alla testklasser i ett paket
