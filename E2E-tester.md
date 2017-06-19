@@ -4,7 +4,7 @@ E2E-tester via Grunt och Protractor.
 # Installation
 1. Installera [node och npm](https://nodejs.org/en/) om du inte har en node på commandline redan. (4.2.1 eller senare).
 2. Gå till `webcert/test` och kör `npm install` i din terminal.
-3. Följ instruktionen i `webcert/test/README.md` för att länka in testverktygen. (den kommer klaga på webcert-testtools annars).
+3. Kör node node_modules\protractor\bin\webdriver-manager update för att få ner webdrivers för selenium
 
 ## Installation IntelliJ IDEA (valfritt)
 1. Installera Nodejs 4.2.x lokalt. Gradle hämtar node 0.12.x vid bygge men du behöver en nyare version att peka ut i Run Configuration senare för att kunna debugga i IDEA. Tänker du bara köra protractor i cli så räcker 0.12.x.
