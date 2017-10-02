@@ -1,25 +1,33 @@
 Denna sida beskriver hur man konfigurerar [IntelliJ IDEA](https://www.jetbrains.com/idea) för att arbeta med alla projekt. Innan man försöker konfigurera IntelliJ bör man ha gått igenom de allmäna instruktionerna kring att sätta upp [utvecklingsmijön](Utvecklingsmiljö).
 
 ## Skapa ett projekt
-För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets gradle-filer genom att välja **Open…** och peka ut t.ex. `webcert/build.gradle`. Vilket projekt man väljer spelar inte så stor roll utöver att det är där som IntelliJ:s projektfiler kommer att sparas och det avgör även namnet på projektet.
+För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets gradle-filer genom att välja * **File -> New -> Project...**
+* Välj sedan **Empty Project**. 
+* Klicka på **Next**
+* Fyll i projektets namn samt var projektet ska ligga. Förslagsvis lan det ligga i samma katalog dit du har mha av Git klonat alla repositories.
+* Klicka på **Finish**
 
-### Importera alla övriga projekt
-När Webcert är på plats så lägger man till övriga projekt genom att välja **File | New | Module from Existing Sources.** Därefter pekar man ut gradle-filen för respektive projekt, ett i taget, och trycker sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
+### Importera projekt
+Lägg till övriga projekt genom att välja **File -> New -> Module from Existing Sources...** Därefter pekar man ut gradle-filen för respektive projekt, ett i taget, och trycker sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**.
 
+* infra 
 * common
 * intygstjanst
-* intygstyper
 * minaintyg
+* webcert
 * schemas (optional)
-* tools (optional)
+* tools (optional, dock väldigt bra att ha lokalt för under detta projekt finns ett flertal byggkommandon)
 
-För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artifakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (View -> Tool Window -> Gradle). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "Composite Build Configuration". Bocka därefter i vilka övriga moduler som respektive modul beror på. 'intygstyper' beror på 'common'. 'intygstjanst', 'minaintyg' och 'webcert' beror alla tre på 'common' och 'intygstyper'. När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i gradle-tool-fönstret för att förändringarna ska slå igenom (högerklicka på modulen och välj "Refresh external project").
+För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artifakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (View -> Tool Window -> Gradle). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "Composite Build Configuration". Bocka därefter i vilka övriga moduler som respektive modul beror på. 'intygstjanst', 'minaintyg' och 'webcert' beror alla tre på 'infra' och 'common'. När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i gradle-tool-fönstret för att förändringarna ska slå igenom (högerklicka på modulen och välj "Refresh external project").
 
 # Auto Value
-Några projekt (idag projektet sjukersattning under intygstyper) använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
+Några projekt använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
 * Gå till Preferences > Build, Execution, Deployment > Compiler > Annotation Processors
 * Kryssa i Enable "annotation processors", "Obtain processors from project classpath" och "Store sources relative to: Module content root"
 * När modulen byggs nästa gång (Vilket kan trigas med "Rebuild module") kommer IDEA att skapa en katalog som heter "generated" i modulens rot. Högerklicka på denna katalog och välj "Mark Directory As" > "Generated Sources Root"
+
+    + common/support/src/main/generated
+    + webcert/web/src/main/generated
 
 # Run/Debug webapplikationer
 
