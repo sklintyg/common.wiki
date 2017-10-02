@@ -1,7 +1,9 @@
 Denna sida beskriver hur man konfigurerar [IntelliJ IDEA](https://www.jetbrains.com/idea) för att arbeta med alla projekt. Innan man försöker konfigurera IntelliJ bör man ha gått igenom de allmäna instruktionerna kring att sätta upp [utvecklingsmijön](Utvecklingsmiljö).
 
 ## Skapa ett projekt
-För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets gradle-filer genom att välja * **File -> New -> Project...**
+För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp en av projektets gradle-filer genom att välja 
+
+* **File -> New -> Project...**
 * Välj sedan **Empty Project**. 
 * Klicka på **Next**
 * Fyll i projektets namn samt var projektet ska ligga. Förslagsvis lan det ligga i samma katalog dit du har mha av Git klonat alla repositories.
@@ -16,9 +18,17 @@ Lägg till övriga projekt genom att välja **File -> New -> Module from Existin
 * minaintyg
 * webcert
 * schemas (optional)
-* tools (optional, dock väldigt bra att ha lokalt för under detta projekt finns ett flertal byggkommandon)
+- - - - - -
+Dessa projekt är inte byggmässigt nödvändiga, däremot nödvändiga för Eclipse/IntelliJ
 
-För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artifakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (View -> Tool Window -> Gradle). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "Composite Build Configuration". Bocka därefter i vilka övriga moduler som respektive modul beror på. 'intygstjanst', 'minaintyg' och 'webcert' beror alla tre på 'infra' och 'common'. När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i gradle-tool-fönstret för att förändringarna ska slå igenom (högerklicka på modulen och välj "Refresh external project").
+* gradle-intyg-plugin (innehåller konfigurationsfiler för checkstyle, jshint, findbugs och licensheader)
+* tools (i projektet finns ett flertal byggkommandon samt de formaterare som används)
+
+För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artifakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (View -> Tool Window -> Gradle). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "Composite Build Configuration". Bocka därefter i vilka övriga moduler som respektive modul beror på. 
+
+'intygstjanst', 'minaintyg' och 'webcert' beror alla tre på 'infra' och 'common'. 
+
+När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i gradle-tool-fönstret för att förändringarna ska slå igenom (högerklicka på modulen och välj "Refresh external project").
 
 # Auto Value
 Några projekt använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
@@ -213,7 +223,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 	* Sök på **Checkstyle-IDEA**
 	* Välj **Install plugin**
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
-	* Lägg till en ny konfiguration och välj `common/build-tools/src/main/resources/checkstyle/checkstyle.xml`
+	* Lägg till en ny konfiguration och välj `gradle-intyg-plugin/src/main/resources/checkstyle/checkstyle.xml`
 	* Kryss i att den ska vara **Active**
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
 	* Välj **Checkstyle** ▸ **Real-time scan**
@@ -224,7 +234,7 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
 * Kryssa i **Enable**
 * Kryssa i **Use config files**
-	* Lägg till en custom configuration file och välj `common/build-tools/src/main/resources/jshint/.jshintrc`
+	* Lägg till en custom configuration file och välj `gradle-intyg-plugin/src/main/resources/jshint/jshintrc`
 
 ### Grunt reverse-proxy  
 För att se html, js och css/scss ändringar live installera Grunt globalt.  
@@ -255,7 +265,7 @@ För att slippa hålla två separata konfigurationer för kodformatering använd
 	* Kryssa i Enable `*.java`
 	* Kryssa **ur** Enlable `*.js`
 	* Ange `<tools-path>/buildTools/dev-environment/formatters/ineraJavaCodeStyle.xml` som sökväg till Eclipse Java Formatter config file (där `<tools-path>` är din lokala sökväg till tools-projektet).
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Code Style**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Code Style**
         * Kryssa i **Enable formatter markers in comments**
 
 
@@ -295,13 +305,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 ## File Encodings
 ### Generellt
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **IDE Encoding**
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Global Encoding**
 	* Välj **UTF-8**
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **Project Encoding**
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Project Encoding**
 	* Välj **UTF-8**
 
 ### Properties-filer
 Java API deklarerar att metoden `load(InputStream)` och store(OutputStream, String) i klassen java.util.Properties ska använda ISO-8859-1 som encoding för input/output stream. 
 
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **File Encodings** ▸  **Default encoding for properties files**
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Default encoding for properties files**
 	* Välj **ISO-8859-1**
