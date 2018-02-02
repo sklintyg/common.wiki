@@ -19,22 +19,25 @@ Lägg till övriga projekt genom att välja **File -> New -> Module from Existin
 * webcert
 * schemas (optional)
 - - - - - -
-Dessa projekt är inte byggmässigt nödvändiga, däremot nödvändiga för Eclipse/IntelliJ
+Följande projekt är inte byggmässigt nödvändiga, däremot nödvändiga för Eclipse/IntelliJ
 
 * gradle-intyg-plugin (innehåller konfigurationsfiler för checkstyle, jshint, findbugs och licensheader)
 * tools (i projektet finns ett flertal byggkommandon samt de formaterare som används)
+- - - - - - 
+För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artefakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (**View -> Tool Window -> Gradle**). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "**Composite Build Configuration**". Bocka därefter i vilka övriga moduler som respektive modul beror på. 
 
-För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artifakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (View -> Tool Window -> Gradle). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "Composite Build Configuration". Bocka därefter i vilka övriga moduler som respektive modul beror på. 
-
-'intygstjanst', 'minaintyg' och 'webcert' beror alla tre på 'infra' och 'common'. 
+'**intygstjanst**', '**minaintyg**' och '**webcert**' beror alla tre på '**infra**' och '**common**'. 
 
 När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i gradle-tool-fönstret för att förändringarna ska slå igenom (högerklicka på modulen och välj "Refresh external project").
 
 # Auto Value
 Några projekt använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
-* Gå till Preferences > Build, Execution, Deployment > Compiler > Annotation Processors
-* Kryssa i Enable "annotation processors", "Obtain processors from project classpath" och "Store sources relative to: Module content root"
-* När modulen byggs nästa gång (Vilket kan trigas med "Rebuild module") kommer IDEA att skapa en katalog som heter "generated" i modulens rot. Högerklicka på denna katalog och välj "Mark Directory As" > "Generated Sources Root"
+* Gå till **Preferences > Build, Execution, Deployment > Compiler > Annotation Processors**
+* Kryssa i:
+    * Enable annotation processors
+    * Obtain processors from project classpath
+    * Store sources relative to: Module content root
+* När modulen byggs nästa gång (Vilket kan triggas med "Rebuild module") kommer IDEA att skapa en katalog som heter "generated" i modulens rot. Högerklicka på denna katalog och välj "**Mark Directory As" > "Generated Sources Root**"
 
     + common/support/src/main/generated
     + webcert/web/src/main/generated
