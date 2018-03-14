@@ -64,7 +64,7 @@ I projektet `tools` finns en mapp `buildTools` med användbara skript. Dessa skr
 ## Kvalitetsverktyg
 
 ### Checkstyle
-Konfiguration för Checkstyle finns incheckad under `tools/buildTools/dev-environment/formatters/`. Checkstyle körs som en del av Jenkins-byggena.
+Konfiguration för Checkstyle finns incheckad under `gradle-intyg-plugin/src/main/resources/checkstyle/checkstyle.xml`. Checkstyle körs som en del av Jenkins-byggena.
 
 ### License
 Byggfilerna är uppsatta så att det alltid körs `licenseMain` och `licenseTest` som kollar att alla Java-filer har rätt licens header. Som utvecklare kan man köra `./gradlew licenseFormat` för att uppdatera och lägga till licens header. Licensfilen finns incheckad under `common/build-tools/src/main/resources/license`.
