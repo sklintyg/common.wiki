@@ -64,6 +64,67 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Kryssa i **Use config files**
 	* Lägg till en custom configuration file och välj `gradle-intyg-plugin/src/main/resources/jshint/jshintrc`
 
+## Kodformatering
+För att slippa hålla två separata konfigurationer för kodformatering använder vi Eclipse-format för att formattera koden och därför behöver en plug installeras i IntelliJ.
+
+* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
+	* Sök på **Eclipse Code Formatter**
+	* Välj **Install plugin**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **Eclipse Code Formatter**
+	* Kryssa i **Use the Eclipse code formatter**
+	* Kryssa i Enable `*.java`
+	* Kryssa **ur** Enlable `*.js`
+	* Ange `<tools-path>/buildTools/dev-environment/formatters/ineraJavaCodeStyle.xml` som sökväg till Eclipse Java Formatter config file (där `<tools-path>` är din lokala sökväg till tools-projektet).
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Code Style**
+        * Kryssa i **Enable formatter markers in comments**
+
+
+För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
+
+* Under **File** ▸ **Import settings…** välj `<tools-path>/buildTools/dev-environment/formatters/ineraIdeaFrontendCodeStyle.jar`
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
+	* Välj **Inera** under **Scheme**
+
+## Licens-header
+Licens-header kommer att kontrolleras av checkstyle. För att få hjälp av IntelliJ att automatiskt lägga till rätt header kan du göra följande:
+
+* Öppna prefernces.
+* Se till att plugin “Copyright” är aktivt.
+* Under “Editor > Copyright > Copyright Profiles”: Lägg till en profil med följande innehåll:
+```
+Copyright (C) $today.year Inera AB (http://www.inera.se)
+
+This file is part of sklintyg (https://github.com/sklintyg).
+
+sklintyg is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+sklintyg is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+```
+* Under “Editor > Copyright > Formatting > HTML”: Välj “No copyright"
+* Under “Editor > Copyright”: Välj den nya profilen som “Default project copyright”.
+* Apply
+
+## File Encodings
+### Generellt
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Global Encoding**
+	* Välj **UTF-8**
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Project Encoding**
+	* Välj **UTF-8**
+
+### Properties-filer
+Java API deklarerar att metoden `load(InputStream)` och store(OutputStream, String) i klassen java.util.Properties ska använda ISO-8859-1 som encoding för input/output stream. 
+
+* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Default encoding for properties files**
+	* Välj **ISO-8859-1**
 
 # Run/Debug webapplikationer
 
@@ -259,64 +320,3 @@ Optional: Checka i verbose om du vill se detaljerad output i console. Sen finns 
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
 
-## Kodformatering
-För att slippa hålla två separata konfigurationer för kodformatering använder vi Eclipse-format för att formattera koden och därför behöver en plug installeras i IntelliJ.
-
-* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
-	* Sök på **Eclipse Code Formatter**
-	* Välj **Install plugin**
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **Eclipse Code Formatter**
-	* Kryssa i **Use the Eclipse code formatter**
-	* Kryssa i Enable `*.java`
-	* Kryssa **ur** Enlable `*.js`
-	* Ange `<tools-path>/buildTools/dev-environment/formatters/ineraJavaCodeStyle.xml` som sökväg till Eclipse Java Formatter config file (där `<tools-path>` är din lokala sökväg till tools-projektet).
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Code Style**
-        * Kryssa i **Enable formatter markers in comments**
-
-
-För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
-
-* Under **File** ▸ **Import settings…** välj `<tools-path>/buildTools/dev-environment/formatters/ineraIdeaFrontendCodeStyle.jar`
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
-	* Välj **Inera** under **Scheme**
-
-## Licens-header
-Licens-header kommer att kontrolleras av checkstyle. För att få hjälp av IntelliJ att automatiskt lägga till rätt header kan du göra följande:
-
-* Öppna prefernces.
-* Se till att plugin “Copyright” är aktivt.
-* Under “Editor > Copyright > Copyright Profiles”: Lägg till en profil med följande innehåll:
-```
-Copyright (C) $today.year Inera AB (http://www.inera.se)
-
-This file is part of sklintyg (https://github.com/sklintyg).
-
-sklintyg is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-sklintyg is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-```
-* Under “Editor > Copyright > Formatting > HTML”: Välj “No copyright"
-* Under “Editor > Copyright”: Välj den nya profilen som “Default project copyright”.
-* Apply
-
-## File Encodings
-### Generellt
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Global Encoding**
-	* Välj **UTF-8**
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Project Encoding**
-	* Välj **UTF-8**
-
-### Properties-filer
-Java API deklarerar att metoden `load(InputStream)` och store(OutputStream, String) i klassen java.util.Properties ska använda ISO-8859-1 som encoding för input/output stream. 
-
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸ **Editor** ▸ **File Encodings** ▸ **Default encoding for properties files**
-	* Välj **ISO-8859-1**
