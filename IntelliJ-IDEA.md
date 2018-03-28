@@ -42,6 +42,29 @@ Några projekt använder sig av Googles Auto Value-verktyg, som automat-generera
     + common/support/src/main/generated
     + webcert/web/src/main/generated
 
+# Konfigurera kvalitetsverktyg
+För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfigureras i IntelliJ.
+
+## Checkstyle
+
+* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
+	* Sök på **Checkstyle-IDEA**
+	* Välj **Install plugin**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
+	* Lägg till en ny konfiguration och välj `gradle-intyg-plugin/src/main/resources/checkstyle/checkstyle.xml`
+	* Kryss i att den ska vara **Active**
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
+	* Välj **Checkstyle** ▸ **Real-time scan**
+	* Ändra **Severity** till **Error**
+
+## JSHint
+
+* Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
+* Kryssa i **Enable**
+* Kryssa i **Use config files**
+	* Lägg till en custom configuration file och välj `gradle-intyg-plugin/src/main/resources/jshint/jshintrc`
+
+
 # Run/Debug webapplikationer
 
 ## Sätt upp debugging utan att konfigurera Jetty
@@ -217,27 +240,6 @@ Skapa en konfiguration enligt följande:
 *  Gå till **File** ▸ **Project Structure…** ▸ **Project Settings** ▸ **Artifacts** ▸ **webcert-web:war exploded**
 * Kryssa i **Build on make** (det gör att när du kör **Make Project** så kommer Webcert automatiskt deployas)
 
-## Konfigurera kvalitetsverktyg
-För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfigureras i IntelliJ.
-
-### Checkstyle
-
-* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
-	* Sök på **Checkstyle-IDEA**
-	* Välj **Install plugin**
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
-	* Lägg till en ny konfiguration och välj `gradle-intyg-plugin/src/main/resources/checkstyle/checkstyle.xml`
-	* Kryss i att den ska vara **Active**
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
-	* Välj **Checkstyle** ▸ **Real-time scan**
-	* Ändra **Severity** till **Error**
-
-### JSHint
-
-* Under **IntelliJ IDEA** ▸ **Preferences** ▸ **Languages & Framework** ▸  **JavaScript** ▸ **Code Quality Tools** ▸ **JSHint**
-* Kryssa i **Enable**
-* Kryssa i **Use config files**
-	* Lägg till en custom configuration file och välj `gradle-intyg-plugin/src/main/resources/jshint/jshintrc`
 
 ### Grunt reverse-proxy  
 För att se html, js och css/scss ändringar live installera Grunt globalt.  
