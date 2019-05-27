@@ -8,7 +8,6 @@
     * [Fitnesse Acceptanstest](Acceptans-tester)
     * [Testa applikationerna med SITHS kort](Testa applikationerna med SITHS kort)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
-	* [Eclipse](Eclipse)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
     * [Ansible lokalt](Ansible lokalt)
 
