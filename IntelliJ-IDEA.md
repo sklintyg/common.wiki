@@ -65,30 +65,21 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 	* Lägg till en custom configuration file och välj `gradle-intyg-plugin/src/main/resources/jshint/jshintrc`
 
 ## Kodformatering
-För att slippa hålla två separata konfigurationer för kodformatering använder vi Eclipse-format för att formattera koden och därför behöver en plug installeras i IntelliJ.
+Det finns endast kodformatering för IntelliJ. 
 
-* Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins** ▸ **Browse repositories...**
-	* Sök på **Eclipse Code Formatter**
-	* Välj **Install plugin**
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **Eclipse Code Formatter**
-	* Kryssa i **Use the Eclipse code formatter**
-	* Kryssa i Enable `*.java`
-	* Kryssa **ur** Enlable `*.js`
-	* Ange `<tools-path>/buildTools/dev-environment/formatters/ineraJavaCodeStyle.xml` som sökväg till Eclipse Java Formatter config file (där `<tools-path>` är din lokala sökväg till tools-projektet).
+* Under **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Code Style**
+	* Klicka på det lilla kugghjulet till höger om dropdown-fältet för Scheme.
+	* Välj **Import Scheme** ▸ **IntelliJ IDEA code style XML**
+	* Ange `<tools-path>/buildTools/dev-environment/settings/inera-intellij-settings.xml` som sökväg till filen som innehåller inställningarna för kodformatering (`<tools-path>` är din lokala sökväg till tools-projektet).
+	* Klicka OK
+	* Välj **IneraStyle** under **Scheme**
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Code Style**
         * Kryssa i **Enable formatter markers in comments**
-
-
-För HTML, JavaScript, JSP och XML fungerar IntelliJ:s formaterare mycket bättre än Eclipse motsvarighet så därför använder vi den istället.
-
-* Under **File** ▸ **Import settings…** välj `<tools-path>/buildTools/dev-environment/formatters/ineraIdeaFrontendCodeStyle.jar`
-* Under **IntelliJ IDEA** ▸ **Prefererences** ▸  **Editor** ▸  **Code Style**
-	* Välj **Inera** under **Scheme**
 
 ## Licens-header
 Licens-header kommer att kontrolleras av checkstyle. För att få hjälp av IntelliJ att automatiskt lägga till rätt header kan du göra följande:
 
-* Öppna prefernces.
+* Öppna preferences.
 * Se till att plugin “Copyright” är aktivt.
 * Under “Editor > Copyright > Copyright Profiles”: Lägg till en profil med följande innehåll:
 ```
