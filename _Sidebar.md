@@ -5,6 +5,6 @@
     * [RestAssured](RestAssured)
     * [E2E-tester](E2E-tester)
     * [Fitnesse Acceptanstest](Acceptans-tester)
-    * [SITHS kort](SITHS kort)
+    * [Kortläsare](Kortläsare)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
