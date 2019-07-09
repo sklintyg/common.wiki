@@ -9,7 +9,7 @@ Projektet använder för närvarande två Jenkins Pipelines för byggkedjan. Del
 ### Klassisk Jenkins (NMT)
 Läser in Jenkinsfile från våra repositories och på så sätt har vi all konfiguration i git. Det som finns kvar som konfiguration på Jenkins är hur jobben triggas, parametrar och blockerande jobb. Alla lyckade jobb är en potentiell release så skillnaden mellan ett develop- och release-bygge är helt enkelt endast vilken branch som det byggs från.
 
-### OpenShift (Basefarm)
+### OpenShift Jenkins (Basefarm)
 Använder gemensamma OpenShift mallar för att bygga, integrationstesta och skapa Docker images som för releasebyggen laddas upp till BF Nexus server. Se vidare i projektet [tools](https://github.com/sklintyg/tools/tree/develop/devops/openshift) 
 
 ## Byggstrategi
