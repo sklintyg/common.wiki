@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Bygga på Jenkins](Bygga-Jenkins)
-    * [Deployment](Deployment)
+* [Deployment](Deployment)
 * Test
     * [RestAssured](RestAssured)
     * [E2E-tester](E2E-tester)
@@ -9,5 +9,3 @@
     * [Testa applikationerna med SITHS kort](Testa applikationerna med SITHS kort)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
-    * [Ansible lokalt](Ansible lokalt)
-
