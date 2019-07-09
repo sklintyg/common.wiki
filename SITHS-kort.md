@@ -1,4 +1,3 @@
-## Installera en Net iD klient.
 Ser till så att din dator kan prata med kortläsaren och kortet, och i sin tur med javascriptet Netid-1.0.js i applikationerna. Se information om Javascriptet här hos secmaker: https://service.secmaker.com/developer/codesnippets/sm-javascript-toolkit.html (Vi har implementerat v1.0. v1.0.5 verkar vara senaste. Vi borde kanske uppdatera?)  
 
 Prova den här generella versionen 6.0.2 av Net iD (NMT Kristina använder denna):  
