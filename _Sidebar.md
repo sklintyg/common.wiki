@@ -4,7 +4,8 @@
 * Test
     * [Restassured](RestAssured)
     * [Protractor](Protractor)
-    * [Fitnesse](Acceptans-tester)
+    * [Fitnesse](Fitnesse)
+    * [Cypress](Cypress)
     * [Inloggning IdP](Inloggning)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
