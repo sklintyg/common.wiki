@@ -2,7 +2,7 @@
 * [Bygga på Jenkins](Bygga-Jenkins)
 * [Deployment](Deployment)
 * Test
-    * [RestAssured](RestAssured)
+    * [RestAssured](REST-assured)
     * [Protractor](Protractor)
     * [Fitnesse](Acceptans-tester)
     * [Inloggning IdP](Inloggning)
