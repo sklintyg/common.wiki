@@ -1,5 +1,12 @@
+Följande applikationer använder protractor för end-to-end UI-testning:
 
-Protratcor tester startas med gradle task `protractorTest`.
+* Privatläkarportal
+* Webcert
+* Rehabstöd
+* Statistik
+* Minaintyg
+
+Protractor tester startas med gradle task `protractorTest`.
 
 `$ ./gradlew protractorTest`
 
