@@ -10,3 +10,9 @@ Testerna startas med kommandot:
 
 Testrapport `~/test/build/test-results/mochawesome.html`
 
+
+För mer informatiomn om hur cypress används för respektive applikation se `~/test/README.md`. 
+
+* https://github.com/sklintyg/intygsadmin/tree/develop/test
+* https://github.com/sklintyg/privatlakarportal/tree/develop/test
+
