@@ -1,4 +1,4 @@
-Följande applikationer testas med Restassured:
+Följande applikationer testas med Restassured för backend API testning:
 
 * Intysgadmin
 * Intygsbeställning (inaktivt projekt)
