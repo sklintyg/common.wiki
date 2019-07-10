@@ -23,7 +23,7 @@ Följande projekt är inte byggmässigt nödvändiga, däremot nödvändiga för
 * tools (i projektet finns ett flertal byggkommandon samt de formaterare som används)
 - - - - - - 
 
-För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artefakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (**View -> Tool Window -> Gradle**). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "**Composite Build Configuration**". Bocka därefter i vilka övriga moduler som respektive modul beror på. 
+För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artefakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2019.1 eller senare av IntelliJ. Öppna sedan gradle-verktyget (**View ▸ Tool Window ▸ Gradle**). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "**Composite Build Configuration**". Bocka därefter i vilka övriga moduler som respektive modul beror på. 
 
 '**intygstjanst**', '**minaintyg**' och '**webcert**' beror alla tre på '**infra**' och '**common**'. 
 
@@ -31,7 +31,7 @@ När dessa konfigurationer är ändrade kan respektive modul behöva refreshas i
 
 # Auto Value
 Några projekt använder sig av Googles Auto Value-verktyg, som automat-genererar java-kod vid kompilering. För att IDEA ska känna till dessa genererade klasser krävs en manuell konfiguration av varje projekt som använder sig av Auto Value:
-* Gå till **Preferences > Build, Execution, Deployment > Compiler > Annotation Processors**
+* Gå till **Preferences ▸ Build, Execution, Deployment ▸ Compiler ▸ Annotation Processors**
 * Kryssa i:
     * Enable annotation processors
     * Obtain processors from project classpath
@@ -120,4 +120,3 @@ För enkelhetens skull så rekommenderas att applikationer som ska debuggas star
 Sedan används "**Run** ▸ **Attach to process...**" för att välja den aktuella applikationen som ska debuggas.
 
 För spring-boot applikationer finns inbyggt stöd för att köra och debugga direkt från IntelliJ.
-
