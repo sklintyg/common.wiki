@@ -6,6 +6,8 @@ Testerna körs med kommandot:
 
 `$ ./gradlew fitnesseTest`
 
+Testrapport `~/test/fitnesse-results.html`
+
 Wikin startas med:
 
 `$ ./gradlew fitnesseWiki`
