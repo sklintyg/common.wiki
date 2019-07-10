@@ -113,7 +113,7 @@ Java API deklarerar att metoden `load(InputStream)` och store(OutputStream, Stri
 
 # Debugging
 
-För enkelhetens skull så rekommenderas att applikationer som ska debuggas startas med gradle wrapper som i enlighet med anvisningarna för applikationen ifråga, exempelvis:
+För enkelhetens skull så rekommenderas att applikationer som ska debuggas startas med gradle wrapper i enlighet med anvisningarna för applikationen ifråga, exempelvis:
 
 `$ ./gradlew appRunDebug`
 
