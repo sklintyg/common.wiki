@@ -10,6 +10,9 @@ Protractor tester startas med gradle task `protractorTest`.
 
 `$ ./gradlew protractorTest`
 
+Testrapport `~/test/reports/index.html`
+
+
 Rätt version av Node och Grunt installeras automatiskt vid behov. 
 
 Det går även bra att köra testerna direkt med `grunt` från `~/test` foldern.
