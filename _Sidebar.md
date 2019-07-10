@@ -3,8 +3,8 @@
 * [Deployment](Deployment)
 * Test
     * [RestAssured](RestAssured)
-    * [E2E-tester](E2E-tester)
-    * [Fitnesse Acceptanstest](Acceptans-tester)
+    * [Protractor](Protractor)
+    * [Fitnesse](Acceptans-tester)
     * [Inloggning IdP](Inloggning)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
