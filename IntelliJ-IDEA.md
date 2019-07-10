@@ -36,10 +36,7 @@ Några projekt använder sig av Googles Auto Value-verktyg, som automat-generera
     * Enable annotation processors
     * Obtain processors from project classpath
     * Store sources relative to: Module content root
-* När modulen byggs nästa gång (Vilket kan triggas med "Rebuild module") kommer IDEA att skapa en katalog som heter "generated" i modulens rot. Högerklicka på denna katalog och välj "**Mark Directory As" > "Generated Sources Root**"
-
-    + common/support/src/main/generated
-    + webcert/web/src/main/generated
+* När modulen byggs nästa gång (Vilket kan triggas med "Rebuild module ...") kommer IDEA att skapa en klasserna, se `build/generated` katalogen.
 
 # Konfigurera kvalitetsverktyg
 För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfigureras i IntelliJ.
