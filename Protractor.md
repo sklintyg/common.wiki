@@ -1,4 +1,4 @@
-Följande applikationer använder protractor för end-to-end UI-testning:
+Följande testas med protractor för end-to-end UI-testning:
 
 * Privatläkarportal
 * Webcert
