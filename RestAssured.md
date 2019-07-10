@@ -11,9 +11,11 @@ Följande applikationer testas med Restassured för backend API testning:
 För att starta RestAssured måste en lokal instans av applikationen vara startad. Bas URL för instansen kan ställas in med Java system property `baseUrl`.
 
 ```
-# Kör alla RestAssured-tester
-./gradlew restAssured
+$ ./gradlew restAssured
 ```
+
+Testrapport `~/web/build/reports/tests/restAssuredTest/index.html`
+
 
 Vill man inte köra alla tester finns går det att filtrera
 
