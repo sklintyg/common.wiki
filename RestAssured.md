@@ -1,13 +1,20 @@
-## Köra RestAssured
+Följande applikationer testas med Restassured:
 
-För att starta RestAssured måste en lokal instans av applikationen vara startad.
-
-RestAssured startas via
+* Intysgadmin
+* Intygsbeställning (inaktivt projekt)
+* Privatläkarportal
+* Webcert
+* Rehabstöd
+* Intygstjänst
+* SRS
+ 
+För att starta RestAssured måste en lokal instans av applikationen vara startad. Bas URL för instansen kan ställas in med Java system property `baseUrl`.
 
 ```
 # Kör alla RestAssured-tester
 ./gradlew restAssured
 ```
+
 Vill man inte köra alla tester finns går det att filtrera
 
 ```
