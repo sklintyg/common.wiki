@@ -74,7 +74,7 @@ $ grunt lint
 
 ### Grunt reverse proxy
 
-Mer om Grunt: *http://gruntjs.com/getting-started
+Mer om Grunt: http://gruntjs.com/getting-started
 
 Kör nedanstående kommando från katalogen `~/web`   
 
@@ -85,6 +85,7 @@ $ grunt serve
 ## Kodformatering
 För Java och JavaScript gäller i stora drag samma som Suns / Oracles.
 
+* UTF-8 används i källkodsfiler
 * `{` på samma rad.
 * Inga `if` eller `else` utan `{ }`
 * Whitespace efter `if` / `for` etc.
