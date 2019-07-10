@@ -8,6 +8,10 @@ För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp 
 * Klicka på **Next**
 * Fyll i projektets namn samt var projektet ska ligga. Förslagsvis lan det ligga i samma katalog dit du har mha av Git klonat alla repositories.
 * Klicka på **Finish**
+* Säkerställ rätt Java SDK **File -> Project structure -> Project settings -> Project SDK**
+
+
+
 
 ### Importera projekt
 Lägg till övriga projekt genom att välja **File -> New -> Module from Existing Sources...** Därefter pekar man ut gradle-filen för respektive projekt, ett i taget, och trycker sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**. (Eventuellt vill du välja inställningen _Use gradle 'wrapper' task configuration_)
@@ -305,4 +309,3 @@ Optional: Checka i verbose om du vill se detaljerad output i console. Sen finns 
 
 ### CSSLint
 Tyvärr finns ingen plugin för att köra CSSLint direkt i IDE:n
-
