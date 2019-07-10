@@ -12,18 +12,13 @@ För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp 
 ### Importera projekt
 Lägg till övriga projekt genom att välja **File -> New -> Module from Existing Sources...** Därefter pekar man ut gradle-filen för respektive projekt, ett i taget, och trycker sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**. (Eventuellt vill du välja inställningen _Use gradle 'wrapper' task configuration_)
 
-* infra 
-* common
-* intygstjanst
-* minaintyg
-* webcert
-* schemas (optional)
 - - - - - -
 Följande projekt är inte byggmässigt nödvändiga, däremot nödvändiga för Eclipse/IntelliJ
 
 * gradle-intyg-plugin (innehåller konfigurationsfiler för checkstyle, jshint, findbugs och licensheader)
 * tools (i projektet finns ett flertal byggkommandon samt de formaterare som används)
 - - - - - - 
+
 För att IntelliJ ska förstå beroendet mellan modulerna, och inte gå via de publicerade artefakterna, behöver gradle-tool-fönstret konfigureras inifrån IntelliJ. Kontrollera först att du har version 2016.3 eller senare av IntelliJ. Öppna sedan gradle-verktyget (**View -> Tool Window -> Gradle**). Nu har du en lista över gradle-modulerna som IntelliJ känner till. Högerklicka på dessa och välj "**Composite Build Configuration**". Bocka därefter i vilka övriga moduler som respektive modul beror på. 
 
 '**intygstjanst**', '**minaintyg**' och '**webcert**' beror alla tre på '**infra**' och '**common**'. 
