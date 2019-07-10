@@ -4,3 +4,9 @@ Följande applikationer testas med Cypress end-to-end UI tester:
 * Intygsbeställning (inaktivt projekt)
 * Privatläkarportal
 
+Testerna startas med kommandot:
+
+`$ ./gradlew cypressTest`
+
+Testrapport `~/test/build/test-results/mochawesome.html`
+
