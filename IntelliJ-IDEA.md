@@ -17,7 +17,7 @@ För att skapa ett projekt att jobba med i IntelliJ öppnar man helt enkelt upp 
 Lägg till övriga projekt genom att välja **File -> New -> Module from Existing Sources...** Därefter pekar man ut gradle-filen för respektive projekt, ett i taget, och trycker sig igenom guiden med standardvärden genom att trycka **Next** och **Finish**. (Eventuellt vill du välja inställningen _Use gradle 'wrapper' task configuration_)
 
 - - - - - -
-Följande projekt är inte byggmässigt nödvändiga, däremot nödvändiga för Eclipse/IntelliJ
+Följande projekt är inte byggmässigt nödvändiga, däremot nödvändiga för IntelliJ
 
 * gradle-intyg-plugin (innehåller konfigurationsfiler för checkstyle, jshint, findbugs och licensheader)
 * tools (i projektet finns ett flertal byggkommandon samt de formaterare som används)
