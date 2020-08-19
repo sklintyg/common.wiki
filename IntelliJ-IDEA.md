@@ -46,8 +46,8 @@ För att projektens kvalitetsverktyg ska köras kontinuerligt behöver de konfig
 * Under **Intellij IDEA** ▸ **Preferences** ▸ **Plugins**
 	* Sök på **Checkstyle-IDEA**
 	* Välj **Install plugin**
-* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Other Settings** ▸ **CheckStyle**
-	* Lägg till en ny konfiguration och välj `gradle-intyg-plugin/src/main/resources/checkstyle/checkstyle.xml`. Du kan behöva ändra Checkstyle version till >=7 för att det ska fungera.
+* Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Tools** ▸ **CheckStyle**
+	* Lägg till en ny konfiguration och välj `gradle-intyg-plugin/src/main/resources/checkstyle/checkstyle.xml`. Du kan behöva ändra Checkstyle version till **8.23** för att det ska fungera.
 	* Kryss i att den ska vara **Active**
 * Gå till **Intellij IDEA** ▸ **Preferences** ▸ **Editor** ▸ **Inspections**
 	* Välj **Checkstyle** ▸ **Real-time scan**
