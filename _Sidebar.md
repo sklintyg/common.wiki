@@ -6,6 +6,5 @@
     * [Protractor](Protractor)
     * [Fitnesse](Fitnesse)
     * [Cypress](Cypress)
-    * [IdP/SAML Inloggning](Inloggning)
 * [Utvecklingsmiljö](Utvecklingsmiljö)
 	* [IntelliJ IDEA](IntelliJ-IDEA)
