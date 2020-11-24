@@ -1,12 +1,10 @@
 Denna sida innehåller grundläggande instruktioner för hur man konfigurerar sin utvecklingsmiljö för att arbeta med alla projekt. Utöver detta finns det specifika instruktioner för att konfigurera [IntelliJ IDEA](IntelliJ+IDEA).
 
 ## Verktyg
-Det krävs att följande verkyg är installerade för att kunna arbeta med projekten.
+Det krävs att följande verktyg är installerade för att kunna arbeta med projekten.
 
 * Git – <http://www.git-scm.com/downloads>
-* OpenJDK 8 och 11 – <https://openjdk.java.net>
-
-Sedan tidigare används även Oracle Java SE 8.
+* OpenJDK 11 – <https://openjdk.java.net>
 
 Den vanligast använda IDEn är IntelliJ - <https://www.jetbrains.com/idea>.
 
